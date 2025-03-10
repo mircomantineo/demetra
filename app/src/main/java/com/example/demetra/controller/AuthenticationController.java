@@ -1,5 +1,7 @@
 package com.example.demetra.controller;
 
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.view.View;
 import android.widget.EditText;
@@ -61,14 +63,35 @@ public class AuthenticationController {
                     System.out.println(response.getMessage());
                 }
 
-                @Override
                 public void onError(Exception e) {
-
+                    // Errore: mostrare un popup con il messaggio di errore
+                    new AlertDialog.Builder(Application.getInstance().getCurrentActivity())
+                            .setTitle("Errore")
+                            .setMessage(e.getMessage())  // Messaggio di errore
+                            .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialog, int which) {
+                                    dialog.dismiss();
+                                }
+                            })
+                            .setCancelable(false)
+                            .show();
                 }
 
                 @Override
                 public void onFailure(Throwable t) {
-
+                    // Gestire un altro tipo di errore (ad esempio, connessione fallita)
+                    new AlertDialog.Builder(Application.getInstance().getCurrentActivity())
+                            .setTitle("Errore")
+                            .setMessage(t.getMessage())  // Messaggio di errore
+                            .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialog, int which) {
+                                    dialog.dismiss();
+                                }
+                            })
+                            .setCancelable(false)
+                            .show();
                 }
             });
         }
@@ -95,7 +118,7 @@ public class AuthenticationController {
             String email = ((EditText) (registrationActivity.findViewById(R.id.emailField))).getText().toString();
             String address = ((EditText) (registrationActivity.findViewById(R.id.addressField))).getText().toString();
             String password = ((EditText) (registrationActivity.findViewById(R.id.passwordField))).getText().toString();
-            String location = "";
+            String location = "POINT(12.34 56.78)";
             Spinner spinner = registrationActivity.findViewById(R.id.profileSpinner);
             String profilo=  (String) spinner.getSelectedItem();
             int profileId = registrationView.getProfileMap().get(profilo);
@@ -108,17 +131,49 @@ public class AuthenticationController {
             CallUtil.startCall(call, new ResponseHandler<RegistrationResponse>() {
                 @Override
                 public void onSuccess(RegistrationResponse response) {
-                    System.out.println(response.getMessage());
+                    new AlertDialog.Builder(Application.getInstance().getCurrentActivity())  // Usa il context qui
+                            .setTitle("Successo")
+                            .setMessage(response.getMessage())
+                            .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialog, int which) {
+                                    RegistrationActivity registrationActivity = (RegistrationActivity) Application.getInstance().getCurrentActivity();
+                                    registrationActivity.startActivity(new Intent(registrationActivity, MainActivity.class));
+                                }
+                            })
+                            .show();
                 }
 
                 @Override
                 public void onError(Exception e) {
-
+                    // Errore: mostrare un popup con il messaggio di errore
+                    new AlertDialog.Builder(Application.getInstance().getCurrentActivity())
+                            .setTitle("Errore")
+                            .setMessage(e.getMessage())  // Messaggio di errore
+                            .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialog, int which) {
+                                    dialog.dismiss();
+                                }
+                            })
+                            .setCancelable(false)
+                            .show();
                 }
 
                 @Override
                 public void onFailure(Throwable t) {
-
+                    // Gestire un altro tipo di errore (ad esempio, connessione fallita)
+                    new AlertDialog.Builder(Application.getInstance().getCurrentActivity())
+                            .setTitle("Errore")
+                            .setMessage(t.getMessage())  // Messaggio di errore
+                            .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialog, int which) {
+                                    dialog.dismiss();
+                                }
+                            })
+                            .setCancelable(false)
+                            .show();
                 }
             });
         }
