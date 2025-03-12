@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#FFFFFF" /> <!-- Colore di sfondo bianco -->
+    <corners android:radius="16dp" /> <!-- Bordi arrotondati -->
+    <stroke
+        android:color="#A5D6A7"
+    android:width="2dp" /> <!-- Spessore del bordo -->
+</shape>

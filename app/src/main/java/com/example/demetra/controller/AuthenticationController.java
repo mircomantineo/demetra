@@ -61,6 +61,17 @@ public class AuthenticationController {
                 @Override
                 public void onSuccess(LoginResponse response) {
                     System.out.println(response.getMessage());
+                    new AlertDialog.Builder(Application.getInstance().getCurrentActivity())
+                            .setTitle("LOGGATO")
+                            .setMessage(response.getMessage())  // Messaggio di errore
+                            .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialog, int which) {
+                                    dialog.dismiss();
+                                }
+                            })
+                            .setCancelable(false)
+                            .show();
                 }
 
                 public void onError(Exception e) {
