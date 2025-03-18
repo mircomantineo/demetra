@@ -6,9 +6,11 @@ import android.view.MenuItem;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentTransaction;
 
 
 import com.example.demetra.R;
+import com.example.demetra.view.CropsView;
 import com.example.demetra.view.HomePageView;
 import com.example.demetra.view.LoginView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -35,14 +37,14 @@ public class MainActivity extends AppCompatActivity {
                 @Override
                 public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                     Fragment selectedFragment = null;
-
+                    boolean slideRight = false;
 
                     switch (item.getItemId()) {
                         case R.id.nav_home:
                             selectedFragment = new HomePageView();
                             break;
                         case R.id.nav_statistics:
-                            selectedFragment = new LoginView();
+                            selectedFragment = new CropsView();
                             break;
 //                        case R.id.nav_routines:
 //                            selectedFragment = new RoutinesFragment();
@@ -51,11 +53,27 @@ public class MainActivity extends AppCompatActivity {
 //                            selectedFragment = new SettingsFragment();
 //                            break;
                     }
+                    // Se il fragment selezionato è diverso da quello corrente, imposta le animazioni
+                    FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
 
-                    getSupportFragmentManager().beginTransaction()
-                            .replace(R.id.fragment_container, selectedFragment)
-                            .commit();
+                    if (selectedFragment instanceof HomePageView) {
+                        // HomePageView è il fragment principale, naviga a destra
+                        slideRight = false;
+                    } else if (selectedFragment instanceof CropsView) {
+                        // Naviga a sinistra per CropsView
+                        slideRight = true;
+                    }
 
+                    // Imposta le animazioni in base alla direzione
+                    if (slideRight) {
+                        transaction.setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left);
+                    } else {
+                        transaction.setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_right);
+                    }
+
+                    transaction.replace(R.id.fragment_container, selectedFragment);
+                    transaction.addToBackStack(null);  // Aggiungi alla back stack se vuoi la navigazione indietro
+                    transaction.commit();
                     return true;
                 }
             };
