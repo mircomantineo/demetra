@@ -16,7 +16,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     public LoginView getVistaLogin() {
-        return (LoginView)this.getSupportFragmentManager().findFragmentById(R.id.vistaLogin);
+        return (LoginView)this.getSupportFragmentManager().findFragmentById(R.id.loginView);
     }
 
 }

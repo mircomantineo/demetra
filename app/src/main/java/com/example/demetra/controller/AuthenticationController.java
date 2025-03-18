@@ -1,8 +1,11 @@
 package com.example.demetra.controller;
 
+import static android.content.Context.MODE_PRIVATE;
+
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.Spinner;
@@ -11,6 +14,7 @@ import com.example.demetra.ApiService;
 import com.example.demetra.Application;
 import com.example.demetra.CallUtil;
 import com.example.demetra.R;
+import com.example.demetra.activity.MainActivity;
 import com.example.demetra.request.RegistrationRequest;
 import com.example.demetra.response.RegistrationResponse;
 import com.example.demetra.ResponseHandler;
@@ -60,18 +64,26 @@ public class AuthenticationController {
             CallUtil.startCall(call, new ResponseHandler<LoginResponse>() {
                 @Override
                 public void onSuccess(LoginResponse response) {
-                    System.out.println(response.getMessage());
-                    new AlertDialog.Builder(Application.getInstance().getCurrentActivity())
-                            .setTitle("LOGGATO")
-                            .setMessage(response.getMessage())  // Messaggio di errore
-                            .setPositiveButton("OK", new DialogInterface.OnClickListener() {
-                                @Override
-                                public void onClick(DialogInterface dialog, int which) {
-                                    dialog.dismiss();
-                                }
-                            })
-                            .setCancelable(false)
-                            .show();
+                    // SALVA LO STATO DEL LOGIN
+                    SharedPreferences prefs = loginActivity.getSharedPreferences("UserPrefs", MODE_PRIVATE);
+                    SharedPreferences.Editor editor = prefs.edit();
+                    editor.putBoolean("isLoggedIn", true);  // Salva lo stato di login
+                    editor.apply();
+//                    new AlertDialog.Builder(Application.getInstance().getCurrentActivity())
+//                            .setTitle("LOGGATO")
+//                            .setMessage(response.getMessage())  // Messaggio di errore
+//                            .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+//                                @Override
+//                                public void onClick(DialogInterface dialog, int which) {
+//                                    dialog.dismiss();
+//                                }
+//                            })
+//                            .setCancelable(false)
+//                            .show();
+                    LoginActivity loginActivity = (LoginActivity) Application.getInstance().getCurrentActivity();
+                    loginActivity.startActivity(new Intent(loginActivity, MainActivity.class));
+
+
                 }
 
                 public void onError(Exception e) {
