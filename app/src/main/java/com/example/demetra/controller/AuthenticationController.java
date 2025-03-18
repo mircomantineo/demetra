@@ -14,7 +14,7 @@ import com.example.demetra.R;
 import com.example.demetra.request.RegistrationRequest;
 import com.example.demetra.response.RegistrationResponse;
 import com.example.demetra.ResponseHandler;
-import com.example.demetra.activity.MainActivity;
+import com.example.demetra.activity.LoginActivity;
 import com.example.demetra.activity.RegistrationActivity;
 import com.example.demetra.configuration.RetrofitClient;
 import com.example.demetra.request.LoginRequest;
@@ -49,10 +49,10 @@ public class AuthenticationController {
 
         @Override
         public void onClick(View v) {
-            MainActivity mainActivity = (MainActivity) Application.getInstance().getCurrentActivity();
-            LoginView loginView = mainActivity.getVistaLogin();
-            String email = ((EditText) (mainActivity.findViewById(R.id.editTextEmailAddress))).getText().toString();
-            String password = ((EditText) (mainActivity.findViewById(R.id.editTextPassword))).getText().toString();
+            LoginActivity loginActivity = (LoginActivity) Application.getInstance().getCurrentActivity();
+            LoginView loginView = loginActivity.getVistaLogin();
+            String email = ((EditText) (loginActivity.findViewById(R.id.editTextEmailAddress))).getText().toString();
+            String password = ((EditText) (loginActivity.findViewById(R.id.editTextPassword))).getText().toString();
 
             ApiService apiService = RetrofitClient.getClient().create(ApiService.class);
             // Effettua la chiamata REST
@@ -112,8 +112,8 @@ public class AuthenticationController {
 
         @Override
         public void onClick(View v) {
-            MainActivity mainActivity = (MainActivity) Application.getInstance().getCurrentActivity();
-            mainActivity.startActivity(new Intent(mainActivity, RegistrationActivity.class));
+            LoginActivity loginActivity = (LoginActivity) Application.getInstance().getCurrentActivity();
+            loginActivity.startActivity(new Intent(loginActivity, RegistrationActivity.class));
 
         }
     }
@@ -149,7 +149,7 @@ public class AuthenticationController {
                                 @Override
                                 public void onClick(DialogInterface dialog, int which) {
                                     RegistrationActivity registrationActivity = (RegistrationActivity) Application.getInstance().getCurrentActivity();
-                                    registrationActivity.startActivity(new Intent(registrationActivity, MainActivity.class));
+                                    registrationActivity.startActivity(new Intent(registrationActivity, LoginActivity.class));
                                 }
                             })
                             .show();

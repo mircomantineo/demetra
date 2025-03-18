@@ -7,12 +7,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.demetra.R;
 import com.example.demetra.vista.LoginView;
 
-public class MainActivity extends AppCompatActivity {
+public class LoginActivity extends AppCompatActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        this.setContentView(R.layout.activity_main);
+        this.setContentView(R.layout.activity_login);
     }
 
     public LoginView getVistaLogin() {

@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".activity.MainActivity">  <!--android:background="@drawable/bg_nature"-->
+    tools:context=".activity.LoginActivity">  <!--android:background="@drawable/bg_nature"-->
 
     <!-- LinearLayout per il titolo e il testo "Login" -->
     <LinearLayout
