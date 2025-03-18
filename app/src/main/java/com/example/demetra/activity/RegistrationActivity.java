@@ -6,7 +6,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.demetra.Application;
 import com.example.demetra.R;
-import com.example.demetra.vista.RegistrationView;
+import com.example.demetra.view.RegistrationView;
 
 public class RegistrationActivity extends AppCompatActivity {
 

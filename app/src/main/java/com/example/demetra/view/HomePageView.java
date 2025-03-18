@@ -1,14 +1,12 @@
-package com.example.demetra.vista;
+package com.example.demetra.view;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 
 import androidx.fragment.app.Fragment;
 
-import com.example.demetra.Application;
 import com.example.demetra.R;
 
 public class HomePageView extends Fragment {

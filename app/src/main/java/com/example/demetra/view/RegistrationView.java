@@ -1,4 +1,4 @@
-package com.example.demetra.vista;
+package com.example.demetra.view;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;

@@ -4,7 +4,7 @@
     android:layout_height="match_parent">
 
     <fragment
-        android:name="com.example.demetra.vista.RegistrationView"
+        android:name="com.example.demetra.view.RegistrationView"
         android:id="@+id/registrationView"
         android:layout_width="match_parent"
         android:layout_height="match_parent">

@@ -23,8 +23,8 @@ import com.example.demetra.activity.RegistrationActivity;
 import com.example.demetra.configuration.RetrofitClient;
 import com.example.demetra.request.LoginRequest;
 import com.example.demetra.response.LoginResponse;
-import com.example.demetra.vista.RegistrationView;
-import com.example.demetra.vista.LoginView;
+import com.example.demetra.view.RegistrationView;
+import com.example.demetra.view.LoginView;
 
 import retrofit2.Call;
 

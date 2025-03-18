@@ -5,7 +5,7 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.demetra.R;
-import com.example.demetra.vista.LoginView;
+import com.example.demetra.view.LoginView;
 
 public class LoginActivity extends AppCompatActivity {
 
