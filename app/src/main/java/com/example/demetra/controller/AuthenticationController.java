@@ -67,6 +67,7 @@ public class AuthenticationController {
                     // SALVA LO STATO DEL LOGIN
                     SharedPreferences prefs = loginActivity.getSharedPreferences("UserPrefs", MODE_PRIVATE);
                     SharedPreferences.Editor editor = prefs.edit();
+                    editor.putString("username", response.getName());  // Sostituisci con il nome effettivo
                     editor.putBoolean("isLoggedIn", true);  // Salva lo stato di login
                     editor.apply();
 //                    new AlertDialog.Builder(Application.getInstance().getCurrentActivity())

@@ -6,14 +6,15 @@
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/ic_home"
-        android:title="Home"
-        android:titleTextColor="@color/greenPrimary"
-        app:iconTint="@color/greenDark"/>
+        android:title="Home" />
 
     <item
         android:id="@+id/nav_statistics"
         android:icon="@drawable/ic_statistics"
         android:title="Statistics" />
 
-
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="Setting" />
 </menu>
