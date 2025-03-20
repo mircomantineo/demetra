@@ -6,9 +6,11 @@
     android:orientation="vertical"
     android:padding="12dp">
 
-    <!-- First CardView -->
+    <!-- EditUser CardView -->
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
+        android:id="@+id/EditUserCardView"
+        android:clickable="true"
         android:layout_height="wrap_content"
         android:layout_margin="12dp"
         app:cardCornerRadius="16dp"
@@ -22,7 +24,6 @@
             android:orientation="horizontal"
             android:padding="20dp"
             android:gravity="center_vertical"
-            android:clickable="true"
             android:background="?attr/selectableItemBackground">
 
             <!-- Icona -->
@@ -53,9 +54,11 @@
 
     </androidx.cardview.widget.CardView>
 
-    <!-- Second CardView -->
+    <!-- ChangePassword CardView -->
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
+        android:id="@+id/ChangePasswordCardView"
+        android:clickable="true"
         android:layout_height="wrap_content"
         android:layout_margin="12dp"
         app:cardCornerRadius="16dp"
@@ -69,7 +72,6 @@
             android:orientation="horizontal"
             android:padding="20dp"
             android:gravity="center_vertical"
-            android:clickable="true"
             android:background="?attr/selectableItemBackground">
 
             <!-- Icona -->

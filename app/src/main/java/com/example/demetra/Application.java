@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.example.demetra.controller.AuthenticationController;
+import com.example.demetra.controller.SettingController;
 
 /**
  * Classe che si occupa di gestire le configurazioni dell'applicazione.
@@ -43,8 +44,13 @@ public class Application extends android.app.Application {
     }
 
     AuthenticationController authenticationController = new AuthenticationController();
+    SettingController settingController = new SettingController();
     public AuthenticationController getAuthenticationController() {
         return authenticationController;
+    }
+
+    public SettingController getSettingController() {
+        return settingController;
     }
 
     private class ActivityManager implements ActivityLifecycleCallbacks {
