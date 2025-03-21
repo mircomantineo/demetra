@@ -14,11 +14,13 @@ import androidx.annotation.Nullable;
 import com.example.demetra.R;
 import com.example.demetra.entity.Crops;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class CropsAdapter extends ArrayAdapter<Crops> {
-    public CropsAdapter(@NonNull Context context, ArrayList<Crops> dataArrayList) {
+    public CropsAdapter(@NonNull Context context, List<Crops> dataArrayList) {
         super(context, R.layout.list_crops, dataArrayList);
     }
 
@@ -31,10 +33,16 @@ public class CropsAdapter extends ArrayAdapter<Crops> {
         }
         ImageView listImage = view.findViewById(R.id.listImage);
         TextView listName = view.findViewById(R.id.listName);
+
+        // Crea un oggetto SimpleDateFormat per il formato "DD/MM/YYYY"
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+        // Formatta la data
+        String formattedDate = dateFormat.format(listData.getStartDate());
+
         TextView listTime = view.findViewById(R.id.listTime);
 //        listImage.setImageResource(listData.image);
         listName.setText(String.valueOf(listData.getPlantId()));
-        listTime.setText(listData.getStartDate().toString());
+        listTime.setText(formattedDate);
         return view;
     }
 }

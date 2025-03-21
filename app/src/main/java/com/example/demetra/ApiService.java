@@ -6,6 +6,8 @@ import com.example.demetra.request.RegistrationRequest;
 import com.example.demetra.response.LoginResponse;
 import com.example.demetra.response.RegistrationResponse;
 
+import java.util.List;
+
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.POST;
@@ -18,5 +20,5 @@ public interface ApiService {
     Call<LoginResponse> loginUser(@Body LoginRequest data);
 
     @POST("/getcrops")
-    Call<Crops> getcrops(@Body int id_user);
+    Call<List<Crops>> getcrops(@Body int id_user);
 }

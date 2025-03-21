@@ -33,42 +33,31 @@ public class CropsController {
 
     static ListAdapter listAdapter;
 
+    // Creazione della lista di oggetti
+    static List<Crops> cropsList = new ArrayList<>();
+
     public static void loadCropsList(View view) {
 
-
-        // Creazione della lista di oggetti
-        ArrayList<Crops> itemList = new ArrayList<>();
-
-        ApiService apiService = RetrofitClient.getClient().create(ApiService.class);
-        // Effettua la chiamata REST
-        Call<Crops> call = apiService.getcrops(15);
-        CallUtil.startCall(call, new SimpleResponseHandler<Crops>(){
-            @Override
-            public void onSuccess(RegistrationResponse response) {
-                new AlertDialog.Builder(Application.getInstance().getCurrentActivity())  // Usa il context qui
-                        .setTitle("Successo")
-                        .setMessage(response.getMessage())
-                        .setPositiveButton("OK", new DialogInterface.OnClickListener() {
-                            @Override
-                            public void onClick(DialogInterface dialog, int which) {
-                                RegistrationActivity registrationActivity = (RegistrationActivity) Application.getInstance().getCurrentActivity();
-                                registrationActivity.startActivity(new Intent(registrationActivity, LoginActivity.class));
-                            }
-                        })
-                        .show();
-            }
-        });
-
+//        ApiService apiService = RetrofitClient.getClient().create(ApiService.class);
+//        // Effettua la chiamata REST
+//        Call<List<Crops>> call = apiService.getcrops(15);
+//        CallUtil.startCall(call, new SimpleResponseHandler<List<Crops>>() {
+//            @Override
+//            public void onSuccess(List<Crops> response) {
+//             cropsList = response;
+//            }
+//        });
 
         for (int i = 1; i <= 10; i++) {
             Crops crops = new Crops();
             crops.setPlantId(1);
+
             crops.setStartDate(Date.from(Instant.now()));
-            itemList.add(crops);
+            cropsList.add(crops);
 
         }
         ListView listView = view.findViewById(R.id.listview);
-        listAdapter = new CropsAdapter(Application.getInstance().getCurrentActivity(), itemList);
+        listAdapter = new CropsAdapter(Application.getInstance().getCurrentActivity(), cropsList);
         listView.setAdapter(listAdapter); // Impostiamo l'adapter
         listView.setClickable(true); // Impostiamo se il ListView è cliccabile
     }
