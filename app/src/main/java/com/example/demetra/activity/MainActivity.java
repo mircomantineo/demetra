@@ -20,8 +20,19 @@ import com.example.demetra.view.SettingView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class MainActivity extends AppCompatActivity {
     private int lastSelectedItem = R.id.nav_home; // Home è il default all'avvio
+
+    //Mappa utilizzata per la corretta navigazione tra i menu
+    private final Map<Integer, Integer> navOrder = new HashMap<>() {{
+        put(R.id.nav_home, 1);
+        put(R.id.nav_statistics, 2);
+        put(R.id.nav_crops, 3);
+        put(R.id.nav_settings, 4);
+    }};
 
 
     @Override
@@ -68,6 +79,9 @@ public class MainActivity extends AppCompatActivity {
                         case R.id.nav_statistics:
                             selectedFragment = new CropsView();
                             break;
+                        case R.id.nav_crops:
+                            selectedFragment = new CropsView();
+                            break;
                         case R.id.nav_settings:
                             selectedFragment = new SettingView();
                             break;
@@ -78,11 +92,12 @@ public class MainActivity extends AppCompatActivity {
                     FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
 
                     // Imposta l'animazione in base alla direzione
-                    if (item.getItemId() > lastSelectedItem) {
-                        // Se il nuovo ID è maggiore dell'ultimo selezionato, andiamo a destra (slide in da destra)
+                    int currentOrder = navOrder.get(item.getItemId());
+                    int lastOrder = navOrder.get(lastSelectedItem);
+
+                    if (currentOrder > lastOrder) {
                         transaction.setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left);
-                    } else if (item.getItemId() < lastSelectedItem) {
-                        // Se il nuovo ID è minore, andiamo a sinistra (slide in da sinistra)
+                    } else if (currentOrder < lastOrder) {
                         transaction.setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_right);
                     }
 
