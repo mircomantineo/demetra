@@ -1,0 +1,73 @@
+package com.example.demetra.entity;
+
+import android.location.Location;
+
+import java.util.Date;
+
+public class Crops {
+    private int userId;
+    private int plantId;
+    private Location location;
+    private float areaSize;
+
+    private Date startDate;
+    private Date endDate;
+
+    private boolean selected;
+
+    public int getUserId() {
+        return userId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
+    }
+
+    public boolean isSelected() {
+        return selected;
+    }
+
+    public void setSelected(boolean selected) {
+        this.selected = selected;
+    }
+
+    public Date getEndDate() {
+        return endDate;
+    }
+
+    public void setEndDate(Date endDate) {
+        this.endDate = endDate;
+    }
+
+    public Date getStartDate() {
+        return startDate;
+    }
+
+    public void setStartDate(Date startDate) {
+        this.startDate = startDate;
+    }
+
+    public float getAreaSize() {
+        return areaSize;
+    }
+
+    public void setAreaSize(float areaSize) {
+        this.areaSize = areaSize;
+    }
+
+    public Location getLocation() {
+        return location;
+    }
+
+    public void setLocation(Location location) {
+        this.location = location;
+    }
+
+    public int getPlantId() {
+        return plantId;
+    }
+
+    public void setPlantId(int plantId) {
+        this.plantId = plantId;
+    }
+}
