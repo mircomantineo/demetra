@@ -1,5 +1,6 @@
 package com.example.demetra;
 
+import com.example.demetra.entity.Crops;
 import com.example.demetra.request.LoginRequest;
 import com.example.demetra.request.RegistrationRequest;
 import com.example.demetra.response.LoginResponse;
@@ -15,4 +16,7 @@ public interface ApiService {
 
     @POST("/login")
     Call<LoginResponse> loginUser(@Body LoginRequest data);
+
+    @POST("/getcrops")
+    Call<Crops> getcrops(@Body int id_user);
 }

@@ -23,6 +23,7 @@ import com.example.demetra.activity.RegistrationActivity;
 import com.example.demetra.configuration.RetrofitClient;
 import com.example.demetra.request.LoginRequest;
 import com.example.demetra.response.LoginResponse;
+import com.example.demetra.response.SimpleResponseHandler;
 import com.example.demetra.view.RegistrationView;
 import com.example.demetra.view.LoginView;
 
@@ -61,7 +62,7 @@ public class AuthenticationController {
             ApiService apiService = RetrofitClient.getClient().create(ApiService.class);
             // Effettua la chiamata REST
             Call<LoginResponse> call = apiService.loginUser(new LoginRequest(email, password));
-            CallUtil.startCall(call, new ResponseHandler<LoginResponse>() {
+            CallUtil.startCall(call, new SimpleResponseHandler<LoginResponse>() {
                 @Override
                 public void onSuccess(LoginResponse response) {
                     // SALVA LO STATO DEL LOGIN
@@ -70,52 +71,11 @@ public class AuthenticationController {
                     editor.putString("username", response.getName());  // Sostituisci con il nome effettivo
                     editor.putBoolean("isLoggedIn", true);  // Salva lo stato di login
                     editor.apply();
-//                    new AlertDialog.Builder(Application.getInstance().getCurrentActivity())
-//                            .setTitle("LOGGATO")
-//                            .setMessage(response.getMessage())  // Messaggio di errore
-//                            .setPositiveButton("OK", new DialogInterface.OnClickListener() {
-//                                @Override
-//                                public void onClick(DialogInterface dialog, int which) {
-//                                    dialog.dismiss();
-//                                }
-//                            })
-//                            .setCancelable(false)
-//                            .show();
+
                     LoginActivity loginActivity = (LoginActivity) Application.getInstance().getCurrentActivity();
                     loginActivity.startActivity(new Intent(loginActivity, MainActivity.class));
 
 
-                }
-
-                public void onError(Exception e) {
-                    // Errore: mostrare un popup con il messaggio di errore
-                    new AlertDialog.Builder(Application.getInstance().getCurrentActivity())
-                            .setTitle("Errore")
-                            .setMessage(e.getMessage())  // Messaggio di errore
-                            .setPositiveButton("OK", new DialogInterface.OnClickListener() {
-                                @Override
-                                public void onClick(DialogInterface dialog, int which) {
-                                    dialog.dismiss();
-                                }
-                            })
-                            .setCancelable(false)
-                            .show();
-                }
-
-                @Override
-                public void onFailure(Throwable t) {
-                    // Gestire un altro tipo di errore (ad esempio, connessione fallita)
-                    new AlertDialog.Builder(Application.getInstance().getCurrentActivity())
-                            .setTitle("Errore")
-                            .setMessage(t.getMessage())  // Messaggio di errore
-                            .setPositiveButton("OK", new DialogInterface.OnClickListener() {
-                                @Override
-                                public void onClick(DialogInterface dialog, int which) {
-                                    dialog.dismiss();
-                                }
-                            })
-                            .setCancelable(false)
-                            .show();
                 }
             });
         }
@@ -152,7 +112,7 @@ public class AuthenticationController {
             ApiService apiService = RetrofitClient.getClient().create(ApiService.class);
             // Effettua la chiamata REST
             Call<RegistrationResponse> call = apiService.registerUser(new RegistrationRequest(name, surname, email, password, address, location, profileId));
-            CallUtil.startCall(call, new ResponseHandler<RegistrationResponse>() {
+            CallUtil.startCall(call, new SimpleResponseHandler<RegistrationResponse>() {
                 @Override
                 public void onSuccess(RegistrationResponse response) {
                     new AlertDialog.Builder(Application.getInstance().getCurrentActivity())  // Usa il context qui
@@ -165,38 +125,6 @@ public class AuthenticationController {
                                     registrationActivity.startActivity(new Intent(registrationActivity, LoginActivity.class));
                                 }
                             })
-                            .show();
-                }
-
-                @Override
-                public void onError(Exception e) {
-                    // Errore: mostrare un popup con il messaggio di errore
-                    new AlertDialog.Builder(Application.getInstance().getCurrentActivity())
-                            .setTitle("Errore")
-                            .setMessage(e.getMessage())  // Messaggio di errore
-                            .setPositiveButton("OK", new DialogInterface.OnClickListener() {
-                                @Override
-                                public void onClick(DialogInterface dialog, int which) {
-                                    dialog.dismiss();
-                                }
-                            })
-                            .setCancelable(false)
-                            .show();
-                }
-
-                @Override
-                public void onFailure(Throwable t) {
-                    // Gestire un altro tipo di errore (ad esempio, connessione fallita)
-                    new AlertDialog.Builder(Application.getInstance().getCurrentActivity())
-                            .setTitle("Errore")
-                            .setMessage(t.getMessage())  // Messaggio di errore
-                            .setPositiveButton("OK", new DialogInterface.OnClickListener() {
-                                @Override
-                                public void onClick(DialogInterface dialog, int which) {
-                                    dialog.dismiss();
-                                }
-                            })
-                            .setCancelable(false)
                             .show();
                 }
             });
