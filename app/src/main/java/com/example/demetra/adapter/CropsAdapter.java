@@ -41,7 +41,7 @@ public class CropsAdapter extends ArrayAdapter<Crops> {
 
         TextView listTime = view.findViewById(R.id.listTime);
 //        listImage.setImageResource(listData.image);
-        listName.setText(String.valueOf(listData.getPlantId()));
+        listName.setText(String.valueOf(listData.getDescrizione()));
         listTime.setText(formattedDate);
         return view;
     }

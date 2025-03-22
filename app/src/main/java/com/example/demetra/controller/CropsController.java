@@ -51,6 +51,7 @@ public class CropsController {
         for (int i = 1; i <= 10; i++) {
             Crops crops = new Crops();
             crops.setPlantId(1);
+            crops.setDescrizione("Basilico");
 
             crops.setStartDate(Date.from(Instant.now()));
             cropsList.add(crops);
