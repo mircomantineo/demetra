@@ -10,7 +10,9 @@ import java.util.List;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.GET;
 import retrofit2.http.POST;
+import retrofit2.http.Query;
 
 public interface ApiService {
     @POST("/register")// L'endpoint
@@ -19,6 +21,6 @@ public interface ApiService {
     @POST("/login")
     Call<LoginResponse> loginUser(@Body LoginRequest data);
 
-    @POST("/getcrops")
-    Call<List<Crops>> getcrops(@Body int id_user);
+    @GET("/getcrops")
+    Call<List<Crops>> getCrops(@Query("id_user") int idUser);
 }

@@ -2,6 +2,9 @@ package com.example.demetra.entity;
 
 import android.location.Location;
 
+import com.example.demetra.util.DateDeserializer;
+import com.google.gson.annotations.JsonAdapter;
+
 import java.util.Date;
 
 public class Crops {
@@ -11,7 +14,8 @@ public class Crops {
     private Location location;
     private float areaSize;
 
-    private Date startDate;
+    @JsonAdapter(DateDeserializer.class)
+    private Date stratDate;
     private Date endDate;
 
     private boolean selected;
@@ -40,12 +44,12 @@ public class Crops {
         this.endDate = endDate;
     }
 
-    public Date getStartDate() {
-        return startDate;
+    public Date getStratDate() {
+        return stratDate;
     }
 
-    public void setStartDate(Date startDate) {
-        this.startDate = startDate;
+    public void setStratDate(Date stratDate) {
+        this.stratDate = stratDate;
     }
 
     public float getAreaSize() {
