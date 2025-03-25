@@ -52,7 +52,7 @@ public class MainActivity extends AppCompatActivity {
         String username = prefs.getString("username", "Utente");
 
         // Imposta il nome utente nella Toolbar
-        tvUsername.setText("Ciao, " + username + "!");
+        tvUsername.setText("Hello, " + username + "!");
 
         //Bottom Navigation
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);

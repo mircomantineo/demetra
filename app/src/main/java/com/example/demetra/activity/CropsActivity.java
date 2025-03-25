@@ -31,7 +31,6 @@ public class CropsActivity extends AppCompatActivity {
 
         this.setContentView(R.layout.create_crop_view);
 
-        userIdInput = findViewById(R.id.userIdInput);
         plantIdInput = findViewById(R.id.plantIdInput);
         descriptionInput = findViewById(R.id.descriptionInput);
         areaSizeInput = findViewById(R.id.areaSizeInput);
@@ -69,7 +68,6 @@ public class CropsActivity extends AppCompatActivity {
     }
 
     private void saveEntity() {
-        int userId = Integer.parseInt(userIdInput.getText().toString());
         int plantId = Integer.parseInt(plantIdInput.getText().toString());
         String description = descriptionInput.getText().toString();
         float areaSize = Float.parseFloat(areaSizeInput.getText().toString());
