@@ -7,7 +7,7 @@ import java.util.Date;
 public class Crops {
     private int userId;
     private int plantId;
-    private String descrizione;
+    private String description;
     private Location location;
     private float areaSize;
 
@@ -72,11 +72,11 @@ public class Crops {
         this.plantId = plantId;
     }
 
-    public String getDescrizione() {
-        return descrizione;
+    public String getDescription() {
+        return description;
     }
 
-    public void setDescrizione(String descrizione) {
-        this.descrizione = descrizione;
+    public void setDescription(String description) {
+        this.description = description;
     }
 }

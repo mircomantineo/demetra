@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.example.demetra.controller.AuthenticationController;
+import com.example.demetra.controller.CropsController;
 import com.example.demetra.controller.SettingController;
 
 /**
@@ -45,12 +46,17 @@ public class Application extends android.app.Application {
 
     AuthenticationController authenticationController = new AuthenticationController();
     SettingController settingController = new SettingController();
+    CropsController cropsController = new CropsController();
     public AuthenticationController getAuthenticationController() {
         return authenticationController;
     }
 
     public SettingController getSettingController() {
         return settingController;
+    }
+
+    public CropsController getCropsController() {
+        return cropsController;
     }
 
     private class ActivityManager implements ActivityLifecycleCallbacks {

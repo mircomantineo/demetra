@@ -15,7 +15,6 @@ import com.example.demetra.R;
 import com.example.demetra.entity.Crops;
 
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -41,7 +40,7 @@ public class CropsAdapter extends ArrayAdapter<Crops> {
 
         TextView listTime = view.findViewById(R.id.listTime);
 //        listImage.setImageResource(listData.image);
-        listName.setText(String.valueOf(listData.getDescrizione()));
+        listName.setText(String.valueOf(listData.getDescription()));
         listTime.setText(formattedDate);
         return view;
     }

@@ -1,6 +1,6 @@
-package com.example.demetra;
+package com.example.demetra.retrofit;
 
-import android.util.Log;
+import com.example.demetra.response.ResponseHandler;
 
 import retrofit2.Call;
 import retrofit2.Callback;

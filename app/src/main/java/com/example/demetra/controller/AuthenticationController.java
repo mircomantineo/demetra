@@ -10,14 +10,13 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.Spinner;
 
-import com.example.demetra.ApiService;
+import com.example.demetra.retrofit.ApiService;
 import com.example.demetra.Application;
-import com.example.demetra.CallUtil;
+import com.example.demetra.retrofit.CallUtil;
 import com.example.demetra.R;
 import com.example.demetra.activity.MainActivity;
 import com.example.demetra.request.RegistrationRequest;
 import com.example.demetra.response.RegistrationResponse;
-import com.example.demetra.ResponseHandler;
 import com.example.demetra.activity.LoginActivity;
 import com.example.demetra.activity.RegistrationActivity;
 import com.example.demetra.configuration.RetrofitClient;

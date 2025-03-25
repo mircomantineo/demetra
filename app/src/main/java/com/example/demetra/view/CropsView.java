@@ -9,6 +9,7 @@ import android.widget.Button;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.demetra.Application;
 import com.example.demetra.R;
 import com.example.demetra.controller.CropsController;
 import com.example.demetra.databinding.CropsViewBinding;
@@ -25,6 +26,9 @@ public class CropsView extends Fragment {
 //        Button btnDeselectAll = fragment.findViewById(R.id.btn_deselect_all);
 //
         CropsController.loadCropsList(fragment);
+
+        Button addCropButton = fragment.findViewById(R.id.addCropButton);
+        addCropButton.setOnClickListener(Application.getInstance().getCropsController().getAddCrop());
 
         return fragment;
     }

@@ -1,4 +1,4 @@
-package com.example.demetra;
+package com.example.demetra.response;
 
 public interface ResponseHandler<T> {
         void onSuccess(T response);  // Metodo chiamato in caso di successo

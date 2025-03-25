@@ -1,4 +1,4 @@
-package com.example.demetra;
+package com.example.demetra.retrofit;
 
 import com.example.demetra.entity.Crops;
 import com.example.demetra.request.LoginRequest;
