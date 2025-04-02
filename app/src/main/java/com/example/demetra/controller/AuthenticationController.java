@@ -58,9 +58,11 @@ public class AuthenticationController {
             String email = ((EditText) (loginActivity.findViewById(R.id.editTextEmailAddress))).getText().toString();
             String password = ((EditText) (loginActivity.findViewById(R.id.editTextPassword))).getText().toString();
 
+            //Genera il servizio
             ApiService apiService = RetrofitClient.getClient().create(ApiService.class);
-            // Effettua la chiamata REST
+            //Genera la chiamata REST
             Call<LoginResponse> call = apiService.loginUser(new LoginRequest(email, password));
+            //Effettua la chiamata REST
             CallUtil.startCall(call, new SimpleResponseHandler<LoginResponse>() {
                 @Override
                 public void onSuccess(LoginResponse response) {

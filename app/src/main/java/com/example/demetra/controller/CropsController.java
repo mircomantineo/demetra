@@ -2,12 +2,14 @@ package com.example.demetra.controller;
 
 import android.content.Intent;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ListAdapter;
 import android.widget.ListView;
 
 import com.example.demetra.Application;
 import com.example.demetra.R;
 import com.example.demetra.activity.CropsActivity;
+import com.example.demetra.activity.DetailedCropsActivity;
 import com.example.demetra.activity.MainActivity;
 import com.example.demetra.adapter.CropsAdapter;
 import com.example.demetra.configuration.RetrofitClient;
@@ -43,7 +45,16 @@ public class CropsController {
                 listAdapter = new CropsAdapter(Application.getInstance().getCurrentActivity(), cropsList);
                 listView.setAdapter(listAdapter); // Impostiamo l'adapter
                 listView.setClickable(true); // Impostiamo se il ListView è cliccabile
+                listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+                    @Override
+                    public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                        MainActivity mainActivity = (MainActivity) Application.getInstance().getCurrentActivity();
+                        Intent intent = new Intent(mainActivity, DetailedCropsActivity.class);
+                        intent.putExtra("PlantId", cropsList.get(i).getPlantId());
 
+                        mainActivity.startActivity(intent);
+                    }
+                });
             }
         });
 
