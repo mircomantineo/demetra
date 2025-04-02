@@ -50,7 +50,7 @@ public class CropsController {
                     public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
                         MainActivity mainActivity = (MainActivity) Application.getInstance().getCurrentActivity();
                         Intent intent = new Intent(mainActivity, DetailedCropsActivity.class);
-                        intent.putExtra("PlantId", cropsList.get(i).getPlantId());
+                        intent.putExtra("id", cropsList.get(i).getId());
 
                         mainActivity.startActivity(intent);
                     }

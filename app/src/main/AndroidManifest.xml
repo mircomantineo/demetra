@@ -32,6 +32,7 @@
 
         <activity android:name=".activity.ChangePasswordActivity" />
         <activity android:name=".activity.CropsActivity" />
+        <activity android:name=".activity.DetailedCropsActivity" />
         <activity android:name=".activity.SplashActivity" />
       <!--  <meta-data
             android:name="com.google.android.geo.API_KEY"

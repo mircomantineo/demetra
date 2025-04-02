@@ -9,6 +9,8 @@ import java.util.Date;
 
 public class Crops {
     private int userId;
+
+    private int id;
     private int plantId;
     private String description;
     private Location location;
@@ -82,5 +84,13 @@ public class Crops {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 }
