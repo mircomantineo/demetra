@@ -8,7 +8,7 @@ import android.widget.ListView;
 
 import com.example.demetra.Application;
 import com.example.demetra.R;
-import com.example.demetra.activity.CropsActivity;
+import com.example.demetra.activity.CreateCropsActivity;
 import com.example.demetra.activity.DetailedCropsActivity;
 import com.example.demetra.activity.MainActivity;
 import com.example.demetra.adapter.CropsAdapter;
@@ -18,9 +18,7 @@ import com.example.demetra.response.SimpleResponseHandler;
 import com.example.demetra.retrofit.ApiService;
 import com.example.demetra.retrofit.CallUtil;
 
-import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 import retrofit2.Call;
@@ -75,7 +73,7 @@ public class CropsController {
         @Override
         public void onClick(View v) {
             MainActivity mainActivity = (MainActivity) Application.getInstance().getCurrentActivity();
-            mainActivity.startActivity(new Intent(mainActivity, CropsActivity.class));
+            mainActivity.startActivity(new Intent(mainActivity, CreateCropsActivity.class));
 
         }
     }

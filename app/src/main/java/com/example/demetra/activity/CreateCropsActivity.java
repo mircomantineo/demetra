@@ -1,7 +1,6 @@
 package com.example.demetra.activity;
 
 import android.app.DatePickerDialog;
-import android.content.Entity;
 import android.location.Location;
 import android.os.Bundle;
 import android.view.View;
@@ -19,7 +18,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
-public class CropsActivity extends AppCompatActivity {
+public class CreateCropsActivity extends AppCompatActivity {
 
     private EditText userIdInput, plantIdInput, descriptionInput, areaSizeInput, startDateInput;
     private Button saveButton;

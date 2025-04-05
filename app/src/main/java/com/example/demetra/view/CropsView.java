@@ -21,10 +21,6 @@ public class CropsView extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View fragment = inflater.inflate(R.layout.crops_view, container, false);
-
-//        RecyclerView recyclerView = fragment.findViewById(R.id.recycler_view);
-//        Button btnDeselectAll = fragment.findViewById(R.id.btn_deselect_all);
-//
         CropsController.loadCropsList(fragment);
 
         Button addCropButton = fragment.findViewById(R.id.addCropButton);
