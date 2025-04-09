@@ -17,6 +17,7 @@ import com.example.demetra.view.CropsView;
 import com.example.demetra.view.HomePageView;
 import com.example.demetra.view.LoginView;
 import com.example.demetra.view.SettingView;
+import com.example.demetra.view.StatisticsView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
 
@@ -77,7 +78,7 @@ public class MainActivity extends AppCompatActivity {
                             selectedFragment = new HomePageView();
                             break;
                         case R.id.nav_statistics:
-                            selectedFragment = new CropsView();
+                            selectedFragment = new StatisticsView();
                             break;
                         case R.id.nav_crops:
                             selectedFragment = new CropsView();
