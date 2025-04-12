@@ -1,22 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="300dp"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:minWidth="350dp"
+    android:minHeight="300dp"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:padding="24dp"
     android:background="@android:color/white">
 
     <EditText
         android:id="@+id/filter_input"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Inserisci filtro" />
-
+        android:hint="inserisci filtro" />
+    <androidx.appcompat.widget.AppCompatSpinner
+        android:id="@+id/filter_Crop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="56dp"
+        android:background="@drawable/spinner_background"
+        android:paddingEnd="36dp"
+        android:drawablePadding="12dp"
+        android:spinnerMode="dropdown" />
     <Button
         android:id="@+id/btn_apply_filters"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Applica"
+        android:text="Apply"
         android:layout_gravity="end"
         android:layout_marginTop="8dp"/>
 </LinearLayout>

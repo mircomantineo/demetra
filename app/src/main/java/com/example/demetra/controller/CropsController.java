@@ -27,40 +27,28 @@ import retrofit2.Call;
 
 public class CropsController {
 
-    static ListAdapter listAdapter;
+
     static List<Crops> cropsList = new ArrayList<>();
     private View.OnClickListener addCrop = new AddCrop();
     // Creazione della lista di oggetti
 
-    public static void loadCropsList(View view) {
-        cropsList = new ArrayList<>();
-        ApiService apiService = RetrofitClient.getClient().create(ApiService.class);
-
-        for (int i = 1; i <= 10; i++) {
-            Crops crops = new Crops();
-            crops.setPlantId(1);
-            crops.setDescription("Basilico");
-
-            crops.setStratDate(Date.from(Instant.now()));
-            cropsList.add(crops);
+    public static class AddCrop implements View.OnClickListener {
+        @Override
+        public void onClick(View v) {
+            MainActivity mainActivity = (MainActivity) Application.getInstance().getCurrentActivity();
+            mainActivity.startActivity(new Intent(mainActivity, CreateCropsActivity.class));
 
         }
-        ListView listView = view.findViewById(R.id.listview);
-        listAdapter = new CropsAdapter(Application.getInstance().getCurrentActivity(), cropsList);
-        listView.setAdapter(listAdapter); // Impostiamo l'adapter
-        listView.setClickable(true); // Impostiamo se il ListView è cliccabile
-        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
-                MainActivity mainActivity = (MainActivity) Application.getInstance().getCurrentActivity();
-                Intent intent = new Intent(mainActivity, DetailedCropsActivity.class);
-                intent.putExtra("id", cropsList.get(i).getId());
+    }
 
-                mainActivity.startActivity(intent);
-            }
-        });
+    public View.OnClickListener getAddCrop() {
+        return addCrop;
+    }
 
-//        // Effettua la chiamata REST
+    public static List<Crops> loadCropsList() {
+        cropsList = new ArrayList<>();
+        ApiService apiService = RetrofitClient.getClient().create(ApiService.class);
+        // Effettua la chiamata REST
 //        Call<List<Crops>> call = apiService.getCrops(15);
 //        CallUtil.startCall(call, new SimpleResponseHandler<List<Crops>>() {
 //            @Override
@@ -82,20 +70,14 @@ public class CropsController {
 //                });
 //            }
 //        });
+        for (int i = 1; i <= 10; i++) {
+            Crops crops = new Crops();
+            crops.setPlantId(1);
+            crops.setDescription("Basilico");
 
-
-    }
-
-    public static class AddCrop implements View.OnClickListener {
-        @Override
-        public void onClick(View v) {
-            MainActivity mainActivity = (MainActivity) Application.getInstance().getCurrentActivity();
-            mainActivity.startActivity(new Intent(mainActivity, CreateCropsActivity.class));
-
+            crops.setStratDate(Date.from(Instant.now()));
+            cropsList.add(crops);
         }
-    }
-
-    public View.OnClickListener getAddCrop() {
-        return addCrop;
+        return cropsList;
     }
 }
