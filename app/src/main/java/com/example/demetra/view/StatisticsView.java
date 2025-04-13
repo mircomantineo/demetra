@@ -8,6 +8,8 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.ListAdapter;
+import android.widget.ListView;
 import android.widget.PopupWindow;
 import android.widget.Spinner;
 import android.widget.Toast;
@@ -16,18 +18,31 @@ import androidx.fragment.app.Fragment;
 
 import com.example.demetra.Application;
 import com.example.demetra.R;
+import com.example.demetra.adapter.StatisticsAdapter;
 import com.example.demetra.controller.CropsController;
 import com.example.demetra.controller.StatisticsController;
 import com.example.demetra.entity.Crops;
+import com.example.demetra.entity.MlModelExecution;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class StatisticsView extends Fragment {
 
+    static StatisticsAdapter listAdapter;
+    List<MlModelExecution> reportList = new ArrayList<>();
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View fragment = inflater.inflate(R.layout.statistics_view, container, false);
-        StatisticsController.loadReportList(fragment);
+
+        reportList = StatisticsController.loadReportList();
+
+        ListView listView = fragment.findViewById(R.id.listview);
+        listAdapter = new StatisticsAdapter(Application.getInstance().getCurrentActivity(), reportList);
+        listView.setAdapter(listAdapter); // Impostiamo l'adapter
+        listView.setClickable(true); // Impostiamo se il ListView è cliccabile
+
 
         ImageButton filterButton = fragment.findViewById(R.id.btn_filters);
         filterButton.setOnClickListener(new View.OnClickListener() {
@@ -75,7 +90,8 @@ public class StatisticsView extends Fragment {
             Toast.makeText(getContext(), "Filtro applicato: " + filtro, Toast.LENGTH_SHORT).show();
 
             // TODO: Filtra i dati nel ListView
-
+            reportList.clear();
+            listAdapter.notifyDataSetChanged();
             popupWindow.dismiss();
         });
 

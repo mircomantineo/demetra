@@ -24,11 +24,10 @@ import java.util.List;
 
 public class StatisticsController {
 
-    static List<MlModelExecution> reportList = new ArrayList<>();
-    static ListAdapter listAdapter;
 
-    public static void loadReportList(View view) {
-        reportList = new ArrayList<>();
+
+    public static List<MlModelExecution> loadReportList() {
+        List<MlModelExecution> reportList  = new ArrayList<>();
         ApiService apiService = RetrofitClient.getClient().create(ApiService.class);
 
         for (int i = 1; i <= 10; i++) {
@@ -40,10 +39,8 @@ public class StatisticsController {
             reportList.add(report);
 
         }
-        ListView listView = view.findViewById(R.id.listview);
-        listAdapter = new StatisticsAdapter(Application.getInstance().getCurrentActivity(), reportList);
-        listView.setAdapter(listAdapter); // Impostiamo l'adapter
-        listView.setClickable(true); // Impostiamo se il ListView è cliccabile
+        return reportList;
+
 //        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
 //            @Override
 //            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
