@@ -1,6 +1,7 @@
 package com.example.demetra.retrofit;
 
 import com.example.demetra.entity.Crops;
+import com.example.demetra.entity.Plants;
 import com.example.demetra.request.LoginRequest;
 import com.example.demetra.request.RegistrationRequest;
 import com.example.demetra.response.LoginResponse;
@@ -23,4 +24,7 @@ public interface ApiService {
 
     @GET("/getcrops")
     Call<List<Crops>> getCrops(@Query("id_user") int idUser);
+
+    @GET("/getplants")
+    Call<List<Plants>> getPlants();
 }

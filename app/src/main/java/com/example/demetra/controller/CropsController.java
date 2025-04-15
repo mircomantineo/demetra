@@ -49,35 +49,21 @@ public class CropsController {
         cropsList = new ArrayList<>();
         ApiService apiService = RetrofitClient.getClient().create(ApiService.class);
         // Effettua la chiamata REST
-//        Call<List<Crops>> call = apiService.getCrops(15);
-//        CallUtil.startCall(call, new SimpleResponseHandler<List<Crops>>() {
-//            @Override
-//            public void onSuccess(List<Crops> response) {
-//                cropsList = response;
-//                ListView listView = view.findViewById(R.id.listview);
-//                listAdapter = new CropsAdapter(Application.getInstance().getCurrentActivity(), cropsList);
-//                listView.setAdapter(listAdapter); // Impostiamo l'adapter
-//                listView.setClickable(true); // Impostiamo se il ListView è cliccabile
-//                listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-//                    @Override
-//                    public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
-//                        MainActivity mainActivity = (MainActivity) Application.getInstance().getCurrentActivity();
-//                        Intent intent = new Intent(mainActivity, DetailedCropsActivity.class);
-//                        intent.putExtra("id", cropsList.get(i).getId());
+        Call<List<Crops>> call = apiService.getCrops(15);
+        CallUtil.startCall(call, new SimpleResponseHandler<List<Crops>>() {
+            @Override
+            public void onSuccess(List<Crops> response) {
+                cropsList = response;
+            }
+        });
+//        for (int i = 1; i <= 10; i++) {
+//            Crops crops = new Crops();
+//            crops.setPlantId(1);
+//            crops.setDescription("Basilico");
 //
-//                        mainActivity.startActivity(intent);
-//                    }
-//                });
-//            }
-//        });
-        for (int i = 1; i <= 10; i++) {
-            Crops crops = new Crops();
-            crops.setPlantId(1);
-            crops.setDescription("Basilico");
-
-            crops.setStratDate(Date.from(Instant.now()));
-            cropsList.add(crops);
-        }
+//            crops.setStratDate(Date.from(Instant.now()));
+//            cropsList.add(crops);
+//        }
         return cropsList;
     }
 }

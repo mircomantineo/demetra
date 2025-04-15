@@ -7,6 +7,8 @@ public class LoginResponse {
     private String profileid;
     private String token;
 
+    private int id;
+
     // Costruttore
     public LoginResponse(String message, String name, String surname, String profileid, String token) {
         this.message = message;
@@ -47,6 +49,14 @@ public class LoginResponse {
 
     public void setProfileid(String profileid) {
         this.profileid = profileid;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getToken() {
