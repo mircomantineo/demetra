@@ -1,21 +1,30 @@
 package com.example.demetra.activity;
 
+import static androidx.core.content.ContentProviderCompat.requireContext;
+
 import android.app.DatePickerDialog;
 import android.location.Location;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.demetra.R;
+import com.example.demetra.controller.CropsController;
+import com.example.demetra.controller.PlantsController;
+import com.example.demetra.entity.Crops;
+import com.example.demetra.entity.Plants;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 
 public class CreateCropsActivity extends AppCompatActivity {
@@ -30,11 +39,26 @@ public class CreateCropsActivity extends AppCompatActivity {
 
         this.setContentView(R.layout.create_crop_view);
 
-        plantIdInput = findViewById(R.id.plantIdInput);
         descriptionInput = findViewById(R.id.descriptionInput);
         areaSizeInput = findViewById(R.id.areaSizeInput);
         startDateInput = findViewById(R.id.startDateInput);
         saveButton = findViewById(R.id.saveButton);
+
+        List<Plants> plants = PlantsController.loadPlantsList();
+        // Aggiungi un oggetto "placeholder" all'inizio
+        Plants defaultPlant = new Plants();
+        defaultPlant.setDescription("--Select Plants--");
+        plants.add(0, defaultPlant);
+
+        // Crea l'adapter per lo Spinner con i nomi dei profili
+        Spinner profileSpinner = findViewById(R.id.list_plants);
+        ArrayAdapter<Plants> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, plants);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+        // Assegna l'adapter allo Spinner
+        profileSpinner.setAdapter(adapter);
+
+
 
         startDateInput.setOnClickListener(new View.OnClickListener() {
             @Override
