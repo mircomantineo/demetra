@@ -71,19 +71,7 @@ public class StatisticsView extends Fragment {
         EditText inputFilter = popupView.findViewById(R.id.filter_input);
         Button applyButton = popupView.findViewById(R.id.btn_apply_filters);
 
-        List<Crops> crops = CropsController.loadCropsList();
-        // Aggiungi un oggetto "placeholder" all'inizio
-        Crops defaultCrop = new Crops();
-        defaultCrop.setDescription("--Select Crop--");
-        crops.add(0, defaultCrop);
-
-        // Crea l'adapter per lo Spinner con i nomi dei profili
-        Spinner profileSpinner = popupView.findViewById(R.id.filter_Crop);
-        ArrayAdapter<Crops> adapter = new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_item, crops);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-
-        // Assegna l'adapter allo Spinner
-        profileSpinner.setAdapter(adapter);
+        CropsController.loadCropsDropDown(popupView,requireContext());
 
         applyButton.setOnClickListener(v -> {
             String filtro = inputFilter.getText().toString();

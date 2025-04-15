@@ -1,7 +1,5 @@
 package com.example.demetra.activity;
 
-import static androidx.core.content.ContentProviderCompat.requireContext;
-
 import android.app.DatePickerDialog;
 import android.location.Location;
 import android.os.Bundle;
@@ -16,9 +14,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.demetra.R;
-import com.example.demetra.controller.CropsController;
 import com.example.demetra.controller.PlantsController;
-import com.example.demetra.entity.Crops;
 import com.example.demetra.entity.Plants;
 
 import java.text.SimpleDateFormat;
@@ -43,22 +39,9 @@ public class CreateCropsActivity extends AppCompatActivity {
         areaSizeInput = findViewById(R.id.areaSizeInput);
         startDateInput = findViewById(R.id.startDateInput);
         saveButton = findViewById(R.id.saveButton);
+        Spinner spinner = findViewById(R.id.list_plants);
 
-        List<Plants> plants = PlantsController.loadPlantsList();
-        // Aggiungi un oggetto "placeholder" all'inizio
-        Plants defaultPlant = new Plants();
-        defaultPlant.setDescription("--Select Plants--");
-        plants.add(0, defaultPlant);
-
-        // Crea l'adapter per lo Spinner con i nomi dei profili
-        Spinner profileSpinner = findViewById(R.id.list_plants);
-        ArrayAdapter<Plants> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, plants);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-
-        // Assegna l'adapter allo Spinner
-        profileSpinner.setAdapter(adapter);
-
-
+        PlantsController.loadPlantsDropDown(this,spinner);
 
         startDateInput.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -87,11 +70,15 @@ public class CreateCropsActivity extends AppCompatActivity {
             }
         }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH));
 
+
         datePickerDialog.show();
     }
 
     private void saveEntity() {
-        int plantId = Integer.parseInt(plantIdInput.getText().toString());
+        Spinner spinner = findViewById(R.id.list_plants);
+        Plants selectedPlant = (Plants) spinner.getSelectedItem();
+        String profilo=  (String) spinner.getSelectedItem();
+
         String description = descriptionInput.getText().toString();
         float areaSize = Float.parseFloat(areaSizeInput.getText().toString());
 

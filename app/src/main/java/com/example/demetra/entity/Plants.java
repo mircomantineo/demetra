@@ -69,6 +69,6 @@ public class Plants {
 
     @Override
     public String toString() {
-        return description;
+        return name;
     }
 }

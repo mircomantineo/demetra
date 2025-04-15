@@ -18,6 +18,8 @@ public class Crops {
 
     @JsonAdapter(DateDeserializer.class)
     private Date stratDate;
+
+    @JsonAdapter(DateDeserializer.class)
     private Date endDate;
 
     private boolean selected;
