@@ -1,6 +1,7 @@
 package com.example.demetra.retrofit;
 
 import com.example.demetra.entity.Crops;
+import com.example.demetra.entity.MlModelExecution;
 import com.example.demetra.entity.Plants;
 import com.example.demetra.request.LoginRequest;
 import com.example.demetra.request.RegistrationRequest;
@@ -27,4 +28,7 @@ public interface ApiService {
 
     @GET("/getplants")
     Call<List<Plants>> getPlants();
+
+    @GET("/getmlmodelexecution")
+    Call<List<MlModelExecution>> getMlModelExecutionByFilter(@Query("cropIs") Integer cropId);
 }

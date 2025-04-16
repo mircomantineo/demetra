@@ -21,6 +21,7 @@ import androidx.core.content.FileProvider;
 
 
 import com.example.demetra.R;
+import com.github.mikephil.charting.charts.LineChart;
 
 import java.io.File;
 import java.io.IOException;
@@ -42,8 +43,8 @@ public class DetailedCropsActivity extends AppCompatActivity {
         int id = intent.getIntExtra("id",0);
         this.setContentView(R.layout.detail_crop_view);
 
+        //Scatto Foto
         Button btnScattaFoto = findViewById(R.id.btnScattaFoto);
-
         btnScattaFoto.setOnClickListener(view -> {
             if (checkPermissions()) {
                 scattaFoto();
@@ -54,9 +55,13 @@ public class DetailedCropsActivity extends AppCompatActivity {
             }
         });
 
+
         TextView textViewId = findViewById(R.id.textViewId);
         textViewId.setText("ID: " + id);
     }
+
+
+
 
     private boolean checkPermissions() {
         return ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED &&

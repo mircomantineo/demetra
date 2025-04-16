@@ -7,7 +7,7 @@ public class MlModelExecution {
     private int userId;
     private int mlModelId;
     private Date executionDate;
-    private String predictionResult;
+    private PredictionResponse predictionResult;
     private int plantId;
     private  Date createdAt;
     private Date lastModifiedDate;
@@ -45,11 +45,11 @@ public class MlModelExecution {
         this.executionDate = executionDate;
     }
 
-    public String getPredictionResult() {
+    public PredictionResponse getPredictionResult() {
         return predictionResult;
     }
 
-    public void setPredictionResult(String predictionResult) {
+    public void setPredictionResult(PredictionResponse predictionResult) {
         this.predictionResult = predictionResult;
     }
 
