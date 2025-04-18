@@ -10,14 +10,15 @@ public class MlModelExecution {
     private int id;
     private int userId;
     private int mlModelId;
-    @JsonAdapter(DateDeserializer.class)
+    @SerializedName("execution_date")
     private Date executionDate;
+    @SerializedName("prediction_result")
     private PredictionResponse predictionResult;
     private int plantId;
-    @JsonAdapter(DateDeserializer.class)
+
     @SerializedName("created_at")
     private  Date createdAt;
-    @JsonAdapter(DateDeserializer.class)
+
     private Date lastModifiedDate;
     private int cropId;
 
