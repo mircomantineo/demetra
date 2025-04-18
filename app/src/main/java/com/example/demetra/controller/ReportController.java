@@ -1,5 +1,9 @@
 package com.example.demetra.controller;
 
+import static android.content.Context.MODE_PRIVATE;
+
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.view.View;
 import android.widget.ListView;
@@ -37,8 +41,11 @@ public class ReportController {
     public static void loadReportList(View view) {
         reportList = new ArrayList<>();
 
+        SharedPreferences sharedPreferences = Application.getInstance().getCurrentActivity().getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        int userId = sharedPreferences.getInt("userId", 15);
+
         // Effettua la chiamata REST
-        Call<List<MlModelExecution>> call = apiService.getMlModelExecutionByFilter(null);
+        Call<List<MlModelExecution>> call = apiService.getMlModelExecutionByFilter(null,userId);
         CallUtil.startCall(call, new SimpleResponseHandler<List<MlModelExecution>>() {
             @Override
             public void onSuccess(List<MlModelExecution> response) {
@@ -52,23 +59,26 @@ public class ReportController {
         });
     }
 
-    public static void loadReportListByCropsWithChar(View view, int cropId) {
+    public static void loadReportListByCropsWithChar(LineChart lineChart, int cropId) {
         reportList = new ArrayList<>();
 
 
+        SharedPreferences sharedPreferences = Application.getInstance().getCurrentActivity().getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        int userId = sharedPreferences.getInt("userId", 15);
+
         // Effettua la chiamata REST
-        Call<List<MlModelExecution>> call = apiService.getMlModelExecutionByFilter(cropId);
+        Call<List<MlModelExecution>> call = apiService.getMlModelExecutionByFilter(cropId,userId);
         CallUtil.startCall(call, new SimpleResponseHandler<List<MlModelExecution>>() {
             @Override
             public void onSuccess(List<MlModelExecution> response) {
                 reportList = response;
-                charCreate(reportList,view);
+                charCreate(reportList,lineChart);
             }
         });
     }
 
-    private static void charCreate(List<MlModelExecution> reports,View view){
-        LineChart lineChart = view.findViewById(R.id.lineChart);
+    private static void charCreate(List<MlModelExecution> reports,LineChart lineChart){
+
 
 // Dati di esempio: List<TimePrediction>
 

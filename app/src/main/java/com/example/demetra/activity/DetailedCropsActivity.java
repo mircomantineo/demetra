@@ -21,6 +21,7 @@ import androidx.core.content.FileProvider;
 
 
 import com.example.demetra.R;
+import com.example.demetra.controller.ReportController;
 import com.github.mikephil.charting.charts.LineChart;
 
 import java.io.File;
@@ -58,6 +59,8 @@ public class DetailedCropsActivity extends AppCompatActivity {
 
         TextView textViewId = findViewById(R.id.textViewId);
         textViewId.setText("ID: " + id);
+        LineChart lineChart = findViewById(R.id.lineChart);
+        ReportController.loadReportListByCropsWithChar(lineChart,id);
     }
 
 

@@ -25,7 +25,7 @@ import java.util.List;
 
 public class StatisticsView extends Fragment {
 
-
+    static StatisticsAdapter listAdapter;
     List<MlModelExecution> reportList = new ArrayList<>();
 
     @Override

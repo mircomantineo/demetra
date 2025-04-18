@@ -1,15 +1,23 @@
 package com.example.demetra.entity;
 
+import com.example.demetra.util.DateDeserializer;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+
 import java.util.Date;
 
 public class MlModelExecution {
     private int id;
     private int userId;
     private int mlModelId;
+    @JsonAdapter(DateDeserializer.class)
     private Date executionDate;
     private PredictionResponse predictionResult;
     private int plantId;
+    @JsonAdapter(DateDeserializer.class)
+    @SerializedName("created_at")
     private  Date createdAt;
+    @JsonAdapter(DateDeserializer.class)
     private Date lastModifiedDate;
     private int cropId;
 

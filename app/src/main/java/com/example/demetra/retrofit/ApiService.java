@@ -17,7 +17,8 @@ import retrofit2.http.POST;
 import retrofit2.http.Query;
 
 public interface ApiService {
-    @POST("/register")// L'endpoint
+    @POST("/register")
+// L'endpoint
     Call<RegistrationResponse> registerUser(@Body RegistrationRequest data);
 
     @POST("/login")
@@ -30,5 +31,6 @@ public interface ApiService {
     Call<List<Plants>> getPlants();
 
     @GET("/getmlmodelexecution")
-    Call<List<MlModelExecution>> getMlModelExecutionByFilter(@Query("cropIs") Integer cropId);
+    Call<List<MlModelExecution>> getMlModelExecutionByFilter(@Query("cropId") Integer cropId,
+                                                             @Query("userId") Integer id);
 }
