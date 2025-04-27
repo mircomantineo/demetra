@@ -68,6 +68,7 @@ public class CropsController {
                         MainActivity mainActivity = (MainActivity) Application.getInstance().getCurrentActivity();
                         Intent intent = new Intent(mainActivity, DetailedCropsActivity.class);
                         intent.putExtra("id", cropsList.get(i).getId());
+                        intent.putExtra("desc", cropsList.get(i).getDescription());
 
                         mainActivity.startActivity(intent);
                     }

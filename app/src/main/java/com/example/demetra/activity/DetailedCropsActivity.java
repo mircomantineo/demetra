@@ -42,6 +42,7 @@ public class DetailedCropsActivity extends AppCompatActivity {
         Intent intent = this.getIntent();
 
         int id = intent.getIntExtra("id",0);
+        String desc = intent.getStringExtra("desc");
         this.setContentView(R.layout.detail_crop_view);
 
         //Scatto Foto
@@ -58,7 +59,7 @@ public class DetailedCropsActivity extends AppCompatActivity {
 
 
         TextView textViewId = findViewById(R.id.textViewId);
-        textViewId.setText("ID: " + id);
+        textViewId.setText("Report: " + desc);
         LineChart lineChart = findViewById(R.id.lineChart);
         ReportController.loadReportListByCropsWithChar(lineChart,id);
     }

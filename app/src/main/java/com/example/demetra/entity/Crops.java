@@ -17,7 +17,7 @@ public class Crops {
     private float areaSize;
 
     @JsonAdapter(DateDeserializer.class)
-    private Date stratDate;
+    private Date startDate;
 
     @JsonAdapter(DateDeserializer.class)
     private Date endDate;
@@ -48,12 +48,12 @@ public class Crops {
         this.endDate = endDate;
     }
 
-    public Date getStratDate() {
-        return stratDate;
+    public Date getStartDate() {
+        return startDate;
     }
 
-    public void setStratDate(Date stratDate) {
-        this.stratDate = stratDate;
+    public void setStartDate(Date startDate) {
+        this.startDate = startDate;
     }
 
     public float getAreaSize() {

@@ -36,7 +36,7 @@ public class CropsAdapter extends ArrayAdapter<Crops> {
         // Crea un oggetto SimpleDateFormat per il formato "DD/MM/YYYY"
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
         // Formatta la data
-        String formattedDate = dateFormat.format(listData.getStratDate());
+        String formattedDate = dateFormat.format(listData.getStartDate());
 
         TextView listTime = view.findViewById(R.id.listTime);
 //        listImage.setImageResource(listData.image);

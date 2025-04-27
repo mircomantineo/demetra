@@ -2,7 +2,6 @@ package com.example.demetra.controller;
 
 import static android.content.Context.MODE_PRIVATE;
 
-import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.view.View;
@@ -24,9 +23,13 @@ import com.github.mikephil.charting.data.LineDataSet;
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
 import com.github.mikephil.charting.interfaces.datasets.ILineDataSet;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import retrofit2.Call;
@@ -81,13 +84,16 @@ public class ReportController {
 
 
 // Dati di esempio: List<TimePrediction>
-
+        reports.sort(Comparator.comparing(MlModelExecution::getCreateDate));
         Map<String, List<Entry>> labelToEntriesMap = new HashMap<>();
         List<String> xLabels = new ArrayList<>();
 
         for (int i = 0; i < reports.size(); i++) {
             MlModelExecution tp = reports.get(i);
-            xLabels.add(tp.getExecutionDate().toString()); // Usato poi come label per l'asse X
+            Date createDate = tp.getCreateDate();
+            SimpleDateFormat italianFormatter = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALIAN);
+            String italianDate = italianFormatter.format(createDate);
+            xLabels.add(italianDate); // Usato poi come label per l'asse X
 
             List<String> labels = tp.getPredictionResult().getLabels();;
             List<Double> predictions = tp.getPredictionResult().getPredictions();

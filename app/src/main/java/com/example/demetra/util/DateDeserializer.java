@@ -15,13 +15,22 @@ public class DateDeserializer implements JsonDeserializer<Date> {
     public Date deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context)
             throws JsonParseException {
         String dateString = json.getAsString();
-        SimpleDateFormat formatter = new SimpleDateFormat(DATE_FORMAT, Locale.ENGLISH);
-        formatter.setTimeZone(TimeZone.getTimeZone("GMT"));
+        String[] possibleFormats = {
+                "yyyy-MM-dd", // es. 2025-04-08
+                "yyyy-MM.dd"  // es. 2025-04.08
+        };
 
-        try {
-            return formatter.parse(dateString);
-        } catch (ParseException e) {
-            throw new JsonParseException("Errore nel parsing della data: " + dateString, e);
+        for (String format : possibleFormats) {
+            SimpleDateFormat formatter = new SimpleDateFormat(format, Locale.ENGLISH);
+            formatter.setTimeZone(TimeZone.getTimeZone("GMT"));
+            try {
+                return formatter.parse(dateString);
+            } catch (ParseException ignored) {
+                // Proviamo il prossimo formato
+            }
         }
+
+        throw new JsonParseException("Errore nel parsing della data: " + dateString);
     }
+
 }
