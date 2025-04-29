@@ -38,11 +38,11 @@ public class StatisticsAdapter extends ArrayAdapter<MlModelExecution> {
         // Crea un oggetto SimpleDateFormat per il formato "DD/MM/YYYY"
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
         // Formatta la data
-        String formattedDate = dateFormat.format(listData.getExecutionDate());
+        String formattedDate = dateFormat.format(listData.getCreateDate());
 
         TextView listTime = view.findViewById(R.id.listTime);
 ////        listImage.setImageResource(listData.image);
-//        listName.setText(String.valueOf(listData.getDescription()));
+        listName.setText(String.valueOf(listData.getPlantId()));
         listTime.setText(formattedDate);
         return view;
     }
