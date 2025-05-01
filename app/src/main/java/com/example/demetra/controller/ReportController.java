@@ -6,7 +6,6 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -50,7 +49,7 @@ public class ReportController {
     static List<MlModelExecution> reportList = new ArrayList<>();
     static ApiService apiService = RetrofitClient.getClient().create(ApiService.class);
 
-    public static void loadReportList(View view) {
+    public static void loadReportList(View view,PopupWindow popupWindow) {
         reportList.clear();
 
         SharedPreferences sharedPreferences = Application.getInstance().getCurrentActivity().getSharedPreferences("MyPrefs", MODE_PRIVATE);
@@ -71,12 +70,7 @@ public class ReportController {
         });
 
         ImageButton filterButton = view.findViewById(R.id.btn_filters);
-        filterButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showFilterPopup(v);
-            }
-        });
+        filterButton.setOnClickListener(v -> showFilterPopup(v,popupWindow));
     }
 
     public static void loadReportListByCropsWithChar(LineChart lineChart, int cropId) {
@@ -161,23 +155,12 @@ public class ReportController {
         lineChart.invalidate(); // Refresh
     }
 
-    private static void showFilterPopup(View anchorView) {
+    private static void showFilterPopup(View anchorView,PopupWindow popupWindow) {
         LayoutInflater inflater = LayoutInflater.from(Application.getInstance().getCurrentActivity());
-        View popupView = inflater.inflate(R.layout.popup_filters, null);
-
-        PopupWindow popupWindow = new PopupWindow(popupView,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                true);
-
-        // Optional: se vuoi che cliccando fuori si chiuda
-        popupWindow.setOutsideTouchable(true);
-        popupWindow.setElevation(10);
+        View popupView = popupWindow.getContentView();
 
         EditText inputFilter = popupView.findViewById(R.id.filter_input);
         Button applyButton = popupView.findViewById(R.id.btn_apply_filters);
-
-        CropsController.loadCropsDropDown(popupView);
 
         applyButton.setOnClickListener(v -> {
             String filtro = inputFilter.getText().toString();
@@ -194,8 +177,6 @@ public class ReportController {
                 public void onSuccess(List<MlModelExecution> response) {
                     reportList.clear();
                     reportList.addAll(response);
-
-                    // TODO: Filtra i dati nel ListView
                     listAdapter.notifyDataSetChanged();
                     popupWindow.dismiss();
                     Toast.makeText(Application.getInstance().getCurrentActivity(), "Filtro applicato: " + filtro, Toast.LENGTH_SHORT).show();

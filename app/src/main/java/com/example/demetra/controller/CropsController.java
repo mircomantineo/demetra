@@ -80,7 +80,7 @@ public class CropsController {
     }
     public static void loadCropsDropDown(View view) {
         // Effettua la chiamata REST
-        cropsList = new ArrayList<>();
+        cropsList.clear();
         Call<List<Crops>> call = apiService.getCrops(15);
         CallUtil.startCall(call, new SimpleResponseHandler<List<Crops>>() {
             @Override

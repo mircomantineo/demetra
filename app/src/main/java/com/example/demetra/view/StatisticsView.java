@@ -28,9 +28,19 @@ public class StatisticsView extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View fragment = inflater.inflate(R.layout.statistics_view, container, false);
+        View popupView = inflater.inflate(R.layout.popup_filters, null);
 
-        ReportController.loadReportList(fragment);
+        PopupWindow popupWindow = new PopupWindow(popupView,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                true);
 
+        // Optional: se vuoi che cliccando fuori si chiuda
+        popupWindow.setOutsideTouchable(true);
+        popupWindow.setElevation(10);
+        ReportController.loadReportList(fragment,popupWindow);
+
+        CropsController.loadCropsDropDown(popupView);
         return fragment;
     }
 
