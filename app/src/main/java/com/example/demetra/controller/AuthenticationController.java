@@ -70,7 +70,7 @@ public class AuthenticationController {
                     SharedPreferences prefs = loginActivity.getSharedPreferences("UserPrefs", MODE_PRIVATE);
                     SharedPreferences.Editor editor = prefs.edit();
                     editor.putString("username", response.getName());
-                    editor.putInt("userId",response.getId());// Sostituisci con il nome effettivo
+                    editor.putInt("userId",response.getId());
                     editor.putBoolean("isLoggedIn", true);  // Salva lo stato di login
                     editor.apply();
 

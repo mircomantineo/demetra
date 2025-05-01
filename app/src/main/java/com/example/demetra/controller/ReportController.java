@@ -4,13 +4,22 @@ import static android.content.Context.MODE_PRIVATE;
 
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.ListView;
+import android.widget.PopupWindow;
+import android.widget.Spinner;
+import android.widget.Toast;
 
 import com.example.demetra.Application;
 import com.example.demetra.R;
 import com.example.demetra.adapter.StatisticsAdapter;
 import com.example.demetra.configuration.RetrofitClient;
+import com.example.demetra.entity.Crops;
 import com.example.demetra.entity.MlModelExecution;
 import com.example.demetra.response.SimpleResponseHandler;
 import com.example.demetra.retrofit.ApiService;
@@ -42,7 +51,7 @@ public class ReportController {
     static ApiService apiService = RetrofitClient.getClient().create(ApiService.class);
 
     public static void loadReportList(View view) {
-        reportList = new ArrayList<>();
+        reportList.clear();
 
         SharedPreferences sharedPreferences = Application.getInstance().getCurrentActivity().getSharedPreferences("MyPrefs", MODE_PRIVATE);
         int userId = sharedPreferences.getInt("userId", 15);
@@ -58,6 +67,14 @@ public class ReportController {
                 listAdapter = new StatisticsAdapter(Application.getInstance().getCurrentActivity(), reportList);
                 listView.setAdapter(listAdapter); // Impostiamo l'adapter
                 listView.setClickable(true); // Impostiamo se il ListView è cliccabile
+            }
+        });
+
+        ImageButton filterButton = view.findViewById(R.id.btn_filters);
+        filterButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showFilterPopup(v);
             }
         });
     }
@@ -142,6 +159,53 @@ public class ReportController {
         lineChart.getDescription().setEnabled(false);
         lineChart.getLegend().setEnabled(true);
         lineChart.invalidate(); // Refresh
-
     }
+
+    private static void showFilterPopup(View anchorView) {
+        LayoutInflater inflater = LayoutInflater.from(Application.getInstance().getCurrentActivity());
+        View popupView = inflater.inflate(R.layout.popup_filters, null);
+
+        PopupWindow popupWindow = new PopupWindow(popupView,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                true);
+
+        // Optional: se vuoi che cliccando fuori si chiuda
+        popupWindow.setOutsideTouchable(true);
+        popupWindow.setElevation(10);
+
+        EditText inputFilter = popupView.findViewById(R.id.filter_input);
+        Button applyButton = popupView.findViewById(R.id.btn_apply_filters);
+
+        CropsController.loadCropsDropDown(popupView);
+
+        applyButton.setOnClickListener(v -> {
+            String filtro = inputFilter.getText().toString();
+            Spinner spinner = popupView.findViewById(R.id.filter_Crop);
+
+// Per ottenere il valore selezionato quando vuoi (es: su un click di bottone)
+            int selectedItem = ((Crops) spinner.getSelectedItem()).getId();
+
+            SharedPreferences sharedPreferences = Application.getInstance().getCurrentActivity().getSharedPreferences("MyPrefs", MODE_PRIVATE);
+            int userId = sharedPreferences.getInt("userId", 15);
+            Call<List<MlModelExecution>> call = apiService.getMlModelExecutionByFilter(selectedItem,userId);
+            CallUtil.startCall(call, new SimpleResponseHandler<List<MlModelExecution>>() {
+                @Override
+                public void onSuccess(List<MlModelExecution> response) {
+                    reportList.clear();
+                    reportList.addAll(response);
+
+                    // TODO: Filtra i dati nel ListView
+                    listAdapter.notifyDataSetChanged();
+                    popupWindow.dismiss();
+                    Toast.makeText(Application.getInstance().getCurrentActivity(), "Filtro applicato: " + filtro, Toast.LENGTH_SHORT).show();
+
+                }
+            });
+
+        });
+
+        popupWindow.showAsDropDown(anchorView, 0, 10);
+    }
+
 }

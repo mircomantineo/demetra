@@ -78,7 +78,7 @@ public class CropsController {
 
 
     }
-    public static void loadCropsDropDown(View view, Context context) {
+    public static void loadCropsDropDown(View view) {
         // Effettua la chiamata REST
         cropsList = new ArrayList<>();
         Call<List<Crops>> call = apiService.getCrops(15);
@@ -93,7 +93,7 @@ public class CropsController {
 
                 // Crea l'adapter per lo Spinner con i nomi dei profili
                 Spinner profileSpinner = view.findViewById(R.id.filter_Crop);
-                ArrayAdapter<Crops> adapter = new ArrayAdapter<>(context, android.R.layout.simple_spinner_item, cropsList);
+                ArrayAdapter<Crops> adapter = new ArrayAdapter<>(Application.getInstance().getCurrentActivity(), android.R.layout.simple_spinner_item, cropsList);
                 adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 
                 // Assegna l'adapter allo Spinner
