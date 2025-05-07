@@ -1,4 +1,4 @@
-package com.example.demetra.entity;
+package com.example.demetra.model;
 
 import java.util.Date;
 

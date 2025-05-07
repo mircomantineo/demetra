@@ -4,9 +4,8 @@ import android.content.Context;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 
-import com.example.demetra.R;
 import com.example.demetra.configuration.RetrofitClient;
-import com.example.demetra.entity.Plants;
+import com.example.demetra.model.Plants;
 import com.example.demetra.response.SimpleResponseHandler;
 import com.example.demetra.retrofit.ApiService;
 import com.example.demetra.retrofit.CallUtil;

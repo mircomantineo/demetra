@@ -1,4 +1,4 @@
-package com.example.demetra.response;
+package com.example.demetra.model;
 
 public class RegistrationResponse {
     private String message;

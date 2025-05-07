@@ -1,6 +1,5 @@
 package com.example.demetra.controller;
 
-import android.content.Context;
 import android.content.Intent;
 import android.view.View;
 import android.widget.AdapterView;
@@ -16,14 +15,12 @@ import com.example.demetra.activity.DetailedCropsActivity;
 import com.example.demetra.activity.MainActivity;
 import com.example.demetra.adapter.CropsAdapter;
 import com.example.demetra.configuration.RetrofitClient;
-import com.example.demetra.entity.Crops;
+import com.example.demetra.model.Crops;
 import com.example.demetra.response.SimpleResponseHandler;
 import com.example.demetra.retrofit.ApiService;
 import com.example.demetra.retrofit.CallUtil;
 
-import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 import retrofit2.Call;

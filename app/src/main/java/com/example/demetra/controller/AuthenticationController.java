@@ -10,18 +10,18 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.Spinner;
 
+import com.example.demetra.model.User;
 import com.example.demetra.retrofit.ApiService;
 import com.example.demetra.Application;
 import com.example.demetra.retrofit.CallUtil;
 import com.example.demetra.R;
 import com.example.demetra.activity.MainActivity;
-import com.example.demetra.request.RegistrationRequest;
-import com.example.demetra.response.RegistrationResponse;
+import com.example.demetra.model.RegistrationRequest;
+import com.example.demetra.model.RegistrationResponse;
 import com.example.demetra.activity.LoginActivity;
 import com.example.demetra.activity.RegistrationActivity;
 import com.example.demetra.configuration.RetrofitClient;
-import com.example.demetra.request.LoginRequest;
-import com.example.demetra.response.LoginResponse;
+import com.example.demetra.model.LoginRequest;
 import com.example.demetra.response.SimpleResponseHandler;
 import com.example.demetra.view.RegistrationView;
 import com.example.demetra.view.LoginView;
@@ -61,11 +61,11 @@ public class AuthenticationController {
             //Genera il servizio
             ApiService apiService = RetrofitClient.getClient().create(ApiService.class);
             //Genera la chiamata REST
-            Call<LoginResponse> call = apiService.loginUser(new LoginRequest(email, password));
+            Call<User> call = apiService.loginUser(new LoginRequest(email, password));
             //Effettua la chiamata REST
-            CallUtil.startCall(call, new SimpleResponseHandler<LoginResponse>() {
+            CallUtil.startCall(call, new SimpleResponseHandler<User>() {
                 @Override
-                public void onSuccess(LoginResponse response) {
+                public void onSuccess(User response) {
                     // SALVA LO STATO DEL LOGIN
                     SharedPreferences prefs = loginActivity.getSharedPreferences("UserPrefs", MODE_PRIVATE);
                     SharedPreferences.Editor editor = prefs.edit();

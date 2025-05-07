@@ -1,4 +1,4 @@
-package com.example.demetra.entity;
+package com.example.demetra.model;
 
 public class UserProfile {
     private int id; // ID univoco del profilo

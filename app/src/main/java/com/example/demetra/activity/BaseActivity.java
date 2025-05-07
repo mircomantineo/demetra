@@ -20,6 +20,5 @@ public class BaseActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
-        // Aggiungi eventuali altre configurazioni della toolbar qui
     }
 }

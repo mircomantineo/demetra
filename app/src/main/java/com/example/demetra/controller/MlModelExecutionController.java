@@ -7,7 +7,7 @@ import android.content.SharedPreferences;
 import android.view.View;
 
 import com.example.demetra.configuration.RetrofitClient;
-import com.example.demetra.entity.MlModelExecution;
+import com.example.demetra.model.MlModelExecution;
 import com.example.demetra.response.SimpleResponseHandler;
 import com.example.demetra.retrofit.ApiService;
 import com.example.demetra.retrofit.CallUtil;

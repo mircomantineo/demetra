@@ -12,7 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.example.demetra.R;
-import com.example.demetra.entity.Crops;
+import com.example.demetra.model.Crops;
 
 import java.text.SimpleDateFormat;
 import java.util.List;

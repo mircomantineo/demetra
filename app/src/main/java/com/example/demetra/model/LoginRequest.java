@@ -1,4 +1,4 @@
-package com.example.demetra.request;
+package com.example.demetra.model;
 
 public class LoginRequest {
     private String email;

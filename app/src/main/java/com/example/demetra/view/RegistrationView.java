@@ -27,7 +27,7 @@ public class RegistrationView extends Fragment {
 
         Spinner profileSpinner = fragment.findViewById(R.id.profileSpinner);
 
-
+        profileMap.put("--Select profile--", 0);
         profileMap.put("Admin", 1);
         profileMap.put("User", 2);
         profileMap.put("Guest", 3);

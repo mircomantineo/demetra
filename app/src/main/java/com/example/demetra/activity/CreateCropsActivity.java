@@ -4,7 +4,6 @@ import android.app.DatePickerDialog;
 import android.location.Location;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.EditText;
@@ -15,12 +14,11 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.demetra.R;
 import com.example.demetra.controller.PlantsController;
-import com.example.demetra.entity.Plants;
+import com.example.demetra.model.Plants;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
-import java.util.List;
 import java.util.Locale;
 
 public class CreateCropsActivity extends AppCompatActivity {

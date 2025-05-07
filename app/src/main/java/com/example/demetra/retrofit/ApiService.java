@@ -1,12 +1,12 @@
 package com.example.demetra.retrofit;
 
-import com.example.demetra.entity.Crops;
-import com.example.demetra.entity.MlModelExecution;
-import com.example.demetra.entity.Plants;
-import com.example.demetra.request.LoginRequest;
-import com.example.demetra.request.RegistrationRequest;
-import com.example.demetra.response.LoginResponse;
-import com.example.demetra.response.RegistrationResponse;
+import com.example.demetra.model.Crops;
+import com.example.demetra.model.MlModelExecution;
+import com.example.demetra.model.Plants;
+import com.example.demetra.model.LoginRequest;
+import com.example.demetra.model.RegistrationRequest;
+import com.example.demetra.model.User;
+import com.example.demetra.model.RegistrationResponse;
 
 import java.util.List;
 
@@ -22,7 +22,7 @@ public interface ApiService {
     Call<RegistrationResponse> registerUser(@Body RegistrationRequest data);
 
     @POST("/login")
-    Call<LoginResponse> loginUser(@Body LoginRequest data);
+    Call<User> loginUser(@Body LoginRequest data);
 
     @GET("/getcrops")
     Call<List<Crops>> getCrops(@Query("id_user") int idUser);
