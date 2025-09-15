@@ -11,7 +11,7 @@
     <uses-feature android:name="android.hardware.camera" android:required="true"/>
 
     <application
-    android:name=".Application"
+    android:name=".configuration.Application"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:networkSecurityConfig="@xml/network_security_config"
@@ -33,8 +33,8 @@
         </activity>
         <activity android:name=".activity.RegistrationActivity" />
         <activity android:name=".activity.BaseActivity" />
-<!--        <activity android:name=".activity.MainActivity" />-->
         <activity android:name=".activity.ChangePasswordActivity" />
+        <activity android:name=".activity.EditProfileActivity" />
         <activity android:name=".activity.CreateCropsActivity" />
         <activity android:name=".activity.DetailedCropsActivity" />
         <activity android:name=".activity.SplashActivity" />
@@ -50,9 +50,7 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-      <!--  <meta-data
-            android:name="com.google.android.geo.API_KEY"
-            android:value="@string/google_maps_api_key"/> -->
+
     </application>
 
 </manifest>

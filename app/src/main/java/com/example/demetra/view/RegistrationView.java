@@ -10,7 +10,7 @@ import android.widget.Spinner;
 
 import androidx.fragment.app.Fragment;
 
-import com.example.demetra.Application;
+import com.example.demetra.configuration.Application;
 import com.example.demetra.R;
 
 import java.util.ArrayList;

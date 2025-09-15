@@ -4,7 +4,7 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.demetra.Application;
+import com.example.demetra.configuration.Application;
 import com.example.demetra.R;
 import com.example.demetra.view.RegistrationView;
 

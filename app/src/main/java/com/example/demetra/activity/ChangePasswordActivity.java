@@ -11,7 +11,7 @@ public class ChangePasswordActivity extends  BaseActivity{
         super.onCreate(savedInstanceState);
 
         // Carica il layout specifico per MainActivity
-        getLayoutInflater().inflate(R.layout.change_password_view, findViewById(R.id.page_container));
+        getLayoutInflater().inflate(R.layout.activity_change_password, findViewById(R.id.page_container));
 
 
     }

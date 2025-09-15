@@ -12,7 +12,7 @@ import android.widget.Spinner;
 
 import com.example.demetra.model.User;
 import com.example.demetra.retrofit.ApiService;
-import com.example.demetra.Application;
+import com.example.demetra.configuration.Application;
 import com.example.demetra.retrofit.CallUtil;
 import com.example.demetra.R;
 import com.example.demetra.activity.MainActivity;

@@ -8,7 +8,7 @@ import android.widget.ListAdapter;
 import android.widget.ListView;
 import android.widget.Spinner;
 
-import com.example.demetra.Application;
+import com.example.demetra.configuration.Application;
 import com.example.demetra.R;
 import com.example.demetra.activity.CreateCropsActivity;
 import com.example.demetra.activity.DetailedCropsActivity;

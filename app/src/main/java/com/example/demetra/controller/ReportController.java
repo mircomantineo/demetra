@@ -14,7 +14,7 @@ import android.widget.PopupWindow;
 import android.widget.Spinner;
 import android.widget.Toast;
 
-import com.example.demetra.Application;
+import com.example.demetra.configuration.Application;
 import com.example.demetra.R;
 import com.example.demetra.adapter.StatisticsAdapter;
 import com.example.demetra.configuration.RetrofitClient;

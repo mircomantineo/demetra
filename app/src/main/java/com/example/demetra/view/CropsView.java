@@ -8,7 +8,7 @@ import android.widget.Button;
 
 import androidx.fragment.app.Fragment;
 
-import com.example.demetra.Application;
+import com.example.demetra.configuration.Application;
 import com.example.demetra.R;
 import com.example.demetra.controller.CropsController;
 import com.example.demetra.databinding.CropsViewBinding;

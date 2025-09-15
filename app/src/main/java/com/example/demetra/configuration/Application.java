@@ -1,11 +1,8 @@
-package com.example.demetra;
+package com.example.demetra.configuration;
 
 import android.app.Activity;
 import android.os.Bundle;
 import android.util.Log;
-
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
 import com.example.demetra.controller.AuthenticationController;
 import com.example.demetra.controller.CropsController;
@@ -100,5 +97,7 @@ public class Application extends android.app.Application {
         }
       
     }
+
+
 
 }

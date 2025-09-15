@@ -2,7 +2,7 @@ package com.example.demetra.response;
 
 import androidx.appcompat.app.AlertDialog;
 
-import com.example.demetra.Application;
+import com.example.demetra.configuration.Application;
 
 public class SimpleResponseHandler <T> implements ResponseHandler<T> {
     @Override
