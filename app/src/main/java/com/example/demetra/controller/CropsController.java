@@ -1,6 +1,7 @@
 package com.example.demetra.controller;
 
 import android.content.Intent;
+import android.location.Location;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -21,6 +22,7 @@ import com.example.demetra.retrofit.ApiService;
 import com.example.demetra.retrofit.CallUtil;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import retrofit2.Call;
@@ -75,6 +77,56 @@ public class CropsController {
 
 
     }
+
+    public static void loadCropsListMock(View view) {
+        cropsList = new ArrayList<>();
+
+        String[] mockDescriptions = {
+                "Wheat",
+                "Corn",
+                "Tomato",
+                "Grape",
+                "Soybean"
+        };
+        // MOCK DATA
+        for (int i = 1; i <= 5; i++) {
+            Crops crop = new Crops();
+            crop.setUserId(15);
+            crop.setId(i);
+            crop.setPlantId(100 + i);
+            crop.setDescription(mockDescriptions[i-1]);
+
+            Location loc = new Location("mock");
+            loc.setLatitude(45.46 + (i * 0.001)); // valori finti
+            loc.setLongitude(9.19 + (i * 0.001));
+            crop.setLocation(loc);
+
+            crop.setAreaSize(12.5f * i);
+            crop.setStartDate(new Date(System.currentTimeMillis() - (i * 86400000L))); // date passate
+            crop.setEndDate(new Date(System.currentTimeMillis() + (i * 86400000L)));   // date future
+            crop.setSelected(false);
+
+            cropsList.add(crop);
+        }
+
+        // Settiamo l'adapter come nella versione REST
+        listAdapter = new CropsAdapter(Application.getInstance().getCurrentActivity(), cropsList);
+        ListView listView = view.findViewById(R.id.listview);
+        listView.setAdapter(listAdapter);
+        listView.setClickable(true);
+
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View itemView, int i, long l) {
+                MainActivity mainActivity = (MainActivity) Application.getInstance().getCurrentActivity();
+                Intent intent = new Intent(mainActivity, DetailedCropsActivity.class);
+                intent.putExtra("id", cropsList.get(i).getId());
+                intent.putExtra("desc", cropsList.get(i).getDescription());
+                mainActivity.startActivity(intent);
+            }
+        });
+    }
+
     public static void loadCropsDropDown(View view) {
         // Effettua la chiamata REST
         cropsList.clear();

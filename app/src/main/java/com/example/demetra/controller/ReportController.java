@@ -20,6 +20,7 @@ import com.example.demetra.adapter.StatisticsAdapter;
 import com.example.demetra.configuration.RetrofitClient;
 import com.example.demetra.model.Crops;
 import com.example.demetra.model.MlModelExecution;
+import com.example.demetra.model.PredictionResponse;
 import com.example.demetra.response.SimpleResponseHandler;
 import com.example.demetra.retrofit.ApiService;
 import com.example.demetra.retrofit.CallUtil;
@@ -33,12 +34,14 @@ import com.github.mikephil.charting.interfaces.datasets.ILineDataSet;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Random;
 
 import retrofit2.Call;
 
@@ -73,6 +76,52 @@ public class ReportController {
         filterButton.setOnClickListener(v -> showFilterPopup(v,popupWindow));
     }
 
+    public static void loadReportListMock(View view, PopupWindow popupWindow) {
+        reportList = new ArrayList<>();
+
+        SharedPreferences sharedPreferences = Application.getInstance().getCurrentActivity().getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        int userId = sharedPreferences.getInt("userId", 15);
+
+        // Mock data
+        for (int i = 0; i < 5; i++) {
+            MlModelExecution execution = new MlModelExecution();
+            execution.setId(i + 1);
+            execution.setUserId(userId);
+            execution.setMlModelId(200 + (i + 1));
+            execution.setPlantId(100 + (i + 1));
+            execution.setCropId(300 + (i + 1));
+
+            Date now = new Date();
+            execution.setExecutionDate(new Date(now.getTime() - (i * 3600000L))); // ogni record 1h prima
+            execution.setCreateDate(new Date(now.getTime() - (i * 7200000L)));   // createDate più vecchia
+            execution.setLastModifiedDate(new Date(now.getTime() - (i * 1800000L))); // lastModified più recente
+
+            // Mock predictionResult (dipende da come è fatta la tua classe PredictionResponse)
+            PredictionResponse prediction = new PredictionResponse();
+
+            List<String> labels = Arrays.asList("Oxygen", "Water", "Nitrogen", "Phosphorus", "Potassium");
+            List<Double> predictions = Arrays.asList(0.82, 0.65, 0.91, 0.47, 0.73);
+
+            prediction.setLabels(labels);
+            prediction.setPredictions(predictions);
+
+            execution.setPredictionResult(prediction);
+
+            reportList.add(execution);
+        }
+
+        // Impostiamo adapter
+        ListView listView = view.findViewById(R.id.listview);
+        listAdapter = new StatisticsAdapter(Application.getInstance().getCurrentActivity(), reportList);
+        listView.setAdapter(listAdapter);
+        listView.setClickable(true);
+
+        // Bottone filtri mock
+        ImageButton filterButton = view.findViewById(R.id.btn_filters);
+        filterButton.setOnClickListener(v -> showFilterPopup(v, popupWindow));
+    }
+
+
     public static void loadReportListByCropsWithChar(LineChart lineChart, int cropId) {
         reportList = new ArrayList<>();
 
@@ -91,6 +140,48 @@ public class ReportController {
         });
     }
 
+    public static void loadReportListByCropsWithCharMock(LineChart lineChart, int cropId) {
+        reportList = new ArrayList<>();
+
+        SharedPreferences sharedPreferences = Application.getInstance().getCurrentActivity().getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        int userId = sharedPreferences.getInt("userId", 15);
+
+        // Mock data
+        for (int i = 0; i < 5; i++) {
+            MlModelExecution execution = new MlModelExecution();
+            execution.setId(i + 1);
+            execution.setUserId(userId);
+            execution.setMlModelId(200 + (i + 1));
+            execution.setPlantId(100 + (i + 1));
+            execution.setCropId(cropId);
+
+            Date now = new Date();
+            execution.setExecutionDate(new Date(now.getTime() - (i * 3600000L))); // ogni record 1h prima
+            execution.setCreateDate(new Date(now.getTime() - (i * 7200000L)));   // createDate più vecchia
+            execution.setLastModifiedDate(new Date(now.getTime() - (i * 1800000L))); // lastModified più recente
+
+            // Mock predictionResult con 5 label e valori
+            PredictionResponse prediction = new PredictionResponse();
+            Random random = new Random();
+            List<String> labels = Arrays.asList("Oxygen", "Water");
+            List<Double> predictions = Arrays.asList(
+                    0.80 + (random.nextDouble() * 0.1 - 0.05), // base 0.80 ±0.05
+                    0.60 + (random.nextDouble() * 0.1 - 0.05), // base 0.60 ±0.05
+                    0.90 + (random.nextDouble() * 0.1 - 0.05), // base 0.90 ±0.05
+                    0.50 + (random.nextDouble() * 0.1 - 0.05), // base 0.50 ±0.05
+                    0.70 + (random.nextDouble() * 0.1 - 0.05)  // base 0.70 ±0.05
+            );
+            prediction.setLabels(labels);
+            prediction.setPredictions(predictions);
+
+            execution.setPredictionResult(prediction);
+
+            reportList.add(execution);
+        }
+
+        // Usa il metodo esistente per creare il grafico
+        charCreate(reportList, lineChart);
+    }
     private static void charCreate(List<MlModelExecution> reports,LineChart lineChart){
 
 

@@ -61,7 +61,7 @@ public class DetailedCropsActivity extends AppCompatActivity {
         TextView textViewId = findViewById(R.id.textViewId);
         textViewId.setText("Report: " + desc);
         LineChart lineChart = findViewById(R.id.lineChart);
-        ReportController.loadReportListByCropsWithChar(lineChart,id);
+        ReportController.loadReportListByCropsWithCharMock(lineChart,id);
     }
 
 

@@ -27,7 +27,7 @@ public class StatisticsView extends Fragment {
         // Optional: se vuoi che cliccando fuori si chiuda
         popupWindow.setOutsideTouchable(true);
         popupWindow.setElevation(10);
-        ReportController.loadReportList(fragment,popupWindow);
+        ReportController.loadReportListMock(fragment,popupWindow);
 
         CropsController.loadCropsDropDown(popupView);
         return fragment;

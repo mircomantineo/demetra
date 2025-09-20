@@ -21,7 +21,7 @@ public class CropsView extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View fragment = inflater.inflate(R.layout.crops_view, container, false);
 
-        CropsController.loadCropsList(fragment);
+        CropsController.loadCropsListMock(fragment);
 
 
         Button addCropButton = fragment.findViewById(R.id.addCropButton);
