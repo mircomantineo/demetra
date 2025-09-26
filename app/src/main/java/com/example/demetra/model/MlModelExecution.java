@@ -18,6 +18,8 @@ public class MlModelExecution {
     private Date lastModifiedDate;
     private int cropId;
 
+    private String plantDescription;
+
     public int getId() {
         return id;
     }
@@ -56,6 +58,14 @@ public class MlModelExecution {
 
     public void setPredictionResult(PredictionResponse predictionResult) {
         this.predictionResult = predictionResult;
+    }
+
+    public String getPlantDescription() {
+        return plantDescription;
+    }
+
+    public void setPlantDescription(String plantDescription) {
+        this.plantDescription = plantDescription;
     }
 
     public int getPlantId() {

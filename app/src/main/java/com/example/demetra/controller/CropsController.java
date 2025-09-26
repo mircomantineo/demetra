@@ -74,8 +74,6 @@ public class CropsController {
                 });
             }
         });
-
-
     }
 
     public static void loadCropsListMock(View view) {
@@ -149,8 +147,57 @@ public class CropsController {
                 profileSpinner.setAdapter(adapter);
             }
         });
-
-
     }
+
+    public static void loadCropsDropDownMock(View view) {
+        cropsList = new ArrayList<>();
+
+        // Crea 5 crops mock
+        String[] mockDescriptions = {
+                "Wheat",
+                "Corn",
+                "Tomato",
+                "Grape",
+                "Soybean"
+        };
+
+        for (int i = 0; i < mockDescriptions.length; i++) {
+            Crops crop = new Crops();
+            crop.setUserId(15);
+            crop.setId(i + 1);
+            crop.setPlantId(100 + (i + 1));
+            crop.setDescription(mockDescriptions[i]);
+
+            Location loc = new Location("mock");
+            loc.setLatitude(45.46 + (i * 0.001));
+            loc.setLongitude(9.19 + (i * 0.001));
+            crop.setLocation(loc);
+
+            crop.setAreaSize(10.0f + (i * 2.5f));
+            crop.setStartDate(new Date(System.currentTimeMillis() - ((i + 1) * 86400000L)));
+            crop.setEndDate(new Date(System.currentTimeMillis() + ((i + 1) * 86400000L)));
+            crop.setSelected(false);
+
+            cropsList.add(crop);
+        }
+
+        // Aggiungi l’opzione di default "--Select Crop--" in cima
+        Crops defaultCrop = new Crops();
+        defaultCrop.setDescription("--Select Crop--");
+        cropsList.add(0, defaultCrop);
+
+        // Crea l'adapter per lo Spinner
+        Spinner profileSpinner = view.findViewById(R.id.filter_Crop);
+        ArrayAdapter<Crops> adapter = new ArrayAdapter<>(
+                Application.getInstance().getCurrentActivity(),
+                android.R.layout.simple_spinner_item,
+                cropsList
+        );
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+        // Assegna l'adapter allo Spinner
+        profileSpinner.setAdapter(adapter);
+    }
+
 
 }

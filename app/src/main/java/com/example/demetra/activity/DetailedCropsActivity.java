@@ -4,9 +4,11 @@ import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -25,6 +27,8 @@ import com.example.demetra.controller.ReportController;
 import com.github.mikephil.charting.charts.LineChart;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -68,27 +72,55 @@ public class DetailedCropsActivity extends AppCompatActivity {
 
 
     private boolean checkPermissions() {
-        return ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED &&
-                ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
+
+            return ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+                    == PackageManager.PERMISSION_GRANTED &&
+                    ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                            == PackageManager.PERMISSION_GRANTED;
+
     }
+
+    private File currentPhotoFile;
 
     private void scattaFoto() {
         Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
         if (takePictureIntent.resolveActivity(getPackageManager()) != null) {
-            File photoFile = null;
             try {
-                photoFile = creaFileImmagine();
+                currentPhotoFile = creaFileImmagine();
             } catch (IOException ex) {
                 ex.printStackTrace();
             }
-            if (photoFile != null) {
-                photoUri = FileProvider.getUriForFile(this,
-                        getApplicationContext().getPackageName() + ".provider", photoFile);
+            if (currentPhotoFile != null) {
+                Uri photoUri = FileProvider.getUriForFile(this,
+                        getApplicationContext().getPackageName() + ".provider",
+                        currentPhotoFile);
                 takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);
                 startActivityForResult(takePictureIntent, REQUEST_IMAGE_CAPTURE);
             }
         }
     }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == REQUEST_IMAGE_CAPTURE && resultCode == RESULT_OK) {
+            try (FileInputStream fis = new FileInputStream(currentPhotoFile)) {
+                byte[] imageBytes = new byte[(int) currentPhotoFile.length()];
+                fis.read(imageBytes);
+                Toast.makeText(this, "Foto inviata con successo", Toast.LENGTH_LONG).show();
+                // 👉 Ora puoi mandare imageBytes via REST
+                //uploadImage(imageBytes);
+
+            } catch (IOException e) {
+                e.printStackTrace();
+            } finally {
+                // Se non vuoi salvarla sul dispositivo, cancella il file temporaneo
+                currentPhotoFile.delete();
+            }
+        }
+    }
+
 
     private File creaFileImmagine() throws IOException {
         String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(new Date());
@@ -97,13 +129,6 @@ public class DetailedCropsActivity extends AppCompatActivity {
         return File.createTempFile(imageFileName, ".jpg", storageDir);
     }
 
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQUEST_IMAGE_CAPTURE && resultCode == RESULT_OK) {
-            Toast.makeText(this, "Foto salvata: " + photoUri.getPath(), Toast.LENGTH_SHORT).show();
-        }
-    }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,

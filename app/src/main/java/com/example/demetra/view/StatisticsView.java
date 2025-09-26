@@ -29,7 +29,7 @@ public class StatisticsView extends Fragment {
         popupWindow.setElevation(10);
         ReportController.loadReportListMock(fragment,popupWindow);
 
-        CropsController.loadCropsDropDown(popupView);
+        CropsController.loadCropsDropDownMock(popupView);
         return fragment;
     }
 

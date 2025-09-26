@@ -23,65 +23,15 @@ import java.util.Locale;
 
 public class CreateCropsActivity extends AppCompatActivity {
 
-    private EditText userIdInput, plantIdInput, descriptionInput, areaSizeInput, startDateInput;
-    private Button saveButton;
-    private Date startDate;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        this.setContentView(R.layout.create_crop_view);
+        this.setContentView(R.layout.activity_create_crop);
 
-        descriptionInput = findViewById(R.id.descriptionInput);
-        areaSizeInput = findViewById(R.id.areaSizeInput);
-        startDateInput = findViewById(R.id.startDateInput);
-        saveButton = findViewById(R.id.saveButton);
-        Spinner spinner = findViewById(R.id.list_plants);
 
-        PlantsController.loadPlantsDropDown(this,spinner);
-
-        startDateInput.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showDatePickerDialog();
-            }
-        });
-
-        saveButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                saveEntity();
-            }
-        });
     }
 
-    private void showDatePickerDialog() {
-        final Calendar calendar = Calendar.getInstance();
-        DatePickerDialog datePickerDialog = new DatePickerDialog(this, new DatePickerDialog.OnDateSetListener() {
-            @Override
-            public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
-                calendar.set(year, month, dayOfMonth);
-                startDate = calendar.getTime();
-                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
-                startDateInput.setText(sdf.format(startDate));
-            }
-        }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH));
 
-
-        datePickerDialog.show();
-    }
-
-    private void saveEntity() {
-        Spinner spinner = findViewById(R.id.list_plants);
-        Plants selectedPlant = (Plants) spinner.getSelectedItem();
-        String profilo=  (String) spinner.getSelectedItem();
-
-        String description = descriptionInput.getText().toString();
-        float areaSize = Float.parseFloat(areaSizeInput.getText().toString());
-
-        Location location = new Location("gps"); // Qui dovresti ottenere la posizione reale
-
-        Toast.makeText(this, "Entità salvata!", Toast.LENGTH_SHORT).show();
-    }
 }

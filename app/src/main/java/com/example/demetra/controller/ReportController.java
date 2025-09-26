@@ -81,7 +81,13 @@ public class ReportController {
 
         SharedPreferences sharedPreferences = Application.getInstance().getCurrentActivity().getSharedPreferences("MyPrefs", MODE_PRIVATE);
         int userId = sharedPreferences.getInt("userId", 15);
-
+        String[] mockDescriptions = {
+                "Corn",
+                "Corn",
+                "Tomato",
+                "Grape",
+                "Tomato"
+        };
         // Mock data
         for (int i = 0; i < 5; i++) {
             MlModelExecution execution = new MlModelExecution();
@@ -90,10 +96,11 @@ public class ReportController {
             execution.setMlModelId(200 + (i + 1));
             execution.setPlantId(100 + (i + 1));
             execution.setCropId(300 + (i + 1));
+            execution.setPlantDescription(mockDescriptions[i]);
 
             Date now = new Date();
             execution.setExecutionDate(new Date(now.getTime() - (i * 3600000L))); // ogni record 1h prima
-            execution.setCreateDate(new Date(now.getTime() - (i * 7200000L)));   // createDate più vecchia
+            execution.setCreateDate(new Date(now.getTime() - (i * 86400000L)));   // createDate più vecchia
             execution.setLastModifiedDate(new Date(now.getTime() - (i * 1800000L))); // lastModified più recente
 
             // Mock predictionResult (dipende da come è fatta la tua classe PredictionResponse)
@@ -250,11 +257,11 @@ public class ReportController {
         LayoutInflater inflater = LayoutInflater.from(Application.getInstance().getCurrentActivity());
         View popupView = popupWindow.getContentView();
 
-        EditText inputFilter = popupView.findViewById(R.id.filter_input);
+//        EditText inputFilter = popupView.findViewById(R.id.filter_input);
         Button applyButton = popupView.findViewById(R.id.btn_apply_filters);
 
         applyButton.setOnClickListener(v -> {
-            String filtro = inputFilter.getText().toString();
+//            String filtro = inputFilter.getText().toString();
             Spinner spinner = popupView.findViewById(R.id.filter_Crop);
 
 // Per ottenere il valore selezionato quando vuoi (es: su un click di bottone)
@@ -270,7 +277,7 @@ public class ReportController {
                     reportList.addAll(response);
                     listAdapter.notifyDataSetChanged();
                     popupWindow.dismiss();
-                    Toast.makeText(Application.getInstance().getCurrentActivity(), "Filtro applicato: " + filtro, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Application.getInstance().getCurrentActivity(), "Filtro applicato: " , Toast.LENGTH_SHORT).show();
 
                 }
             });

@@ -8,11 +8,12 @@
     android:padding="24dp"
     android:background="@android:color/white">
 
-    <EditText
+    <TextView
         android:id="@+id/filter_input"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="inserisci filtro" />
+        android:text="inserisci filtro" />
+
     <androidx.appcompat.widget.AppCompatSpinner
         android:id="@+id/filter_Crop"
         android:layout_width="match_parent"

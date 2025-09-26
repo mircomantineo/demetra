@@ -30,8 +30,10 @@ public class CropsAdapter extends ArrayAdapter<Crops> {
         if (view == null) {
             view = LayoutInflater.from(getContext()).inflate(R.layout.list_crops, parent, false);
         }
-        ImageView listImage = view.findViewById(R.id.listImage);
+        //ImageView listImage = view.findViewById(R.id.listImage);
+        //        listImage.setImageResource(listData.image);
         TextView listName = view.findViewById(R.id.listName);
+        listName.setText(String.valueOf(listData.getDescription()));
 
         // Crea un oggetto SimpleDateFormat per il formato "DD/MM/YYYY"
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
@@ -39,9 +41,9 @@ public class CropsAdapter extends ArrayAdapter<Crops> {
         String formattedDate = dateFormat.format(listData.getStartDate());
 
         TextView listTime = view.findViewById(R.id.listTime);
-//        listImage.setImageResource(listData.image);
-        listName.setText(String.valueOf(listData.getDescription()));
         listTime.setText(formattedDate);
+
+
         return view;
     }
 }

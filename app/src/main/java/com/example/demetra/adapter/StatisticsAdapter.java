@@ -42,7 +42,7 @@ public class StatisticsAdapter extends ArrayAdapter<MlModelExecution> {
 
         TextView listTime = view.findViewById(R.id.listTime);
 ////        listImage.setImageResource(listData.image);
-        listName.setText(String.valueOf(listData.getPlantId()));
+        listName.setText(listData.getPlantDescription());
         listTime.setText(formattedDate);
         return view;
     }
