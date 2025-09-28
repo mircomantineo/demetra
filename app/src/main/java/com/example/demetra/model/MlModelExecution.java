@@ -1,5 +1,7 @@
 package com.example.demetra.model;
 
+import android.location.Location;
+
 import java.util.Date;
 
 public class MlModelExecution {
@@ -8,6 +10,8 @@ public class MlModelExecution {
     private int mlModelId;
 
     private Date executionDate;
+
+    private Location location;
 
     private PredictionResponse predictionResult;
     private int plantId;
@@ -90,6 +94,14 @@ public class MlModelExecution {
 
     public void setLastModifiedDate(Date lastModifiedDate) {
         this.lastModifiedDate = lastModifiedDate;
+    }
+
+    public Location getLocation() {
+        return location;
+    }
+
+    public void setLocation(Location location) {
+        this.location = location;
     }
 
     public int getCropId() {

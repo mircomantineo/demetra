@@ -2,18 +2,22 @@ package com.example.demetra.controller;
 
 import static android.content.Context.MODE_PRIVATE;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.location.Location;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ListView;
 import android.widget.PopupWindow;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import com.example.demetra.activity.DetailedReportActivity;
+import com.example.demetra.activity.MainActivity;
 import com.example.demetra.configuration.Application;
 import com.example.demetra.R;
 import com.example.demetra.adapter.StatisticsAdapter;
@@ -102,8 +106,10 @@ public class ReportController {
             execution.setExecutionDate(new Date(now.getTime() - (i * 3600000L))); // ogni record 1h prima
             execution.setCreateDate(new Date(now.getTime() - (i * 86400000L)));   // createDate più vecchia
             execution.setLastModifiedDate(new Date(now.getTime() - (i * 1800000L))); // lastModified più recente
-
-            // Mock predictionResult (dipende da come è fatta la tua classe PredictionResponse)
+            Location loc = new Location("mock");
+            loc.setLatitude(45.46 + (i * 0.001));
+            loc.setLongitude(9.19 + (i * 0.001));
+            execution.setLocation(loc);
             PredictionResponse prediction = new PredictionResponse();
 
             List<String> labels = Arrays.asList("Oxygen", "Water", "Nitrogen", "Phosphorus", "Potassium");
@@ -122,6 +128,15 @@ public class ReportController {
         listAdapter = new StatisticsAdapter(Application.getInstance().getCurrentActivity(), reportList);
         listView.setAdapter(listAdapter);
         listView.setClickable(true);
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View itemView, int i, long l) {
+                MainActivity mainActivity = (MainActivity) Application.getInstance().getCurrentActivity();
+                Intent intent = new Intent(mainActivity, DetailedReportActivity.class);
+
+                mainActivity.startActivity(intent);
+            }
+        });
 
         // Bottone filtri mock
         ImageButton filterButton = view.findViewById(R.id.btn_filters);

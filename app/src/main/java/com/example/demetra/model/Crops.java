@@ -13,7 +13,7 @@ public class Crops {
     private int id;
     private int plantId;
     private String description;
-    private Location location;
+//    private Location location;
     private float areaSize;
 
     @JsonAdapter(DateDeserializer.class)
@@ -64,13 +64,13 @@ public class Crops {
         this.areaSize = areaSize;
     }
 
-    public Location getLocation() {
-        return location;
-    }
-
-    public void setLocation(Location location) {
-        this.location = location;
-    }
+//    public Location getLocation() {
+//        return location;
+//    }
+//
+//    public void setLocation(Location location) {
+//        this.location = location;
+//    }
 
     public int getPlantId() {
         return plantId;

@@ -94,11 +94,6 @@ public class CropsController {
             crop.setPlantId(100 + i);
             crop.setDescription(mockDescriptions[i-1]);
 
-            Location loc = new Location("mock");
-            loc.setLatitude(45.46 + (i * 0.001)); // valori finti
-            loc.setLongitude(9.19 + (i * 0.001));
-            crop.setLocation(loc);
-
             crop.setAreaSize(12.5f * i);
             crop.setStartDate(new Date(System.currentTimeMillis() - (i * 86400000L))); // date passate
             crop.setEndDate(new Date(System.currentTimeMillis() + (i * 86400000L)));   // date future
@@ -168,10 +163,7 @@ public class CropsController {
             crop.setPlantId(100 + (i + 1));
             crop.setDescription(mockDescriptions[i]);
 
-            Location loc = new Location("mock");
-            loc.setLatitude(45.46 + (i * 0.001));
-            loc.setLongitude(9.19 + (i * 0.001));
-            crop.setLocation(loc);
+
 
             crop.setAreaSize(10.0f + (i * 2.5f));
             crop.setStartDate(new Date(System.currentTimeMillis() - ((i + 1) * 86400000L)));
