@@ -1,5 +1,6 @@
 package com.example.demetra.view;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,7 +10,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import org.osmdroid.tileprovider.tilesource.OnlineTileSourceBase;
 import org.osmdroid.util.GeoPoint;
+import org.osmdroid.util.MapTileIndex;
 import org.osmdroid.views.MapView;
 import com.example.demetra.R;
 
@@ -17,6 +20,10 @@ import com.example.demetra.R;
 import org.osmdroid.config.Configuration;
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
 import org.osmdroid.views.overlay.Marker;
+import org.osmdroid.views.overlay.Polygon;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class DetailReportView extends Fragment {
@@ -34,12 +41,29 @@ public class DetailReportView extends Fragment {
         mapView = rootView.findViewById(R.id.map);
 
         // Impostazioni mappa
-        mapView.setTileSource(TileSourceFactory.MAPNIK);
-        mapView.setMultiTouchControls(true);
+        mapView.setTileSource(new OnlineTileSourceBase(
+                "EsriWorldImagery",
+                0, 19, 256, ".jpg",
+                new String[]{"https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/"},
+                "© Esri"
+        ) {
+            @Override
+            public String getTileURLString(long pMapTileIndex) {
+                return getBaseUrl()
+                        + MapTileIndex.getZoom(pMapTileIndex) + "/"
+                        + MapTileIndex.getY(pMapTileIndex) + "/"
+                        + MapTileIndex.getX(pMapTileIndex)
+                        + mImageFilenameEnding;
+            }
+        });
 
+        mapView.setMultiTouchControls(true);
+        double lat = 36.9083;
+        double lon = 15.0579;
+        double offset = 0.0001;
         // Posizione iniziale
-        GeoPoint startPoint = new GeoPoint(41.9028, 12.4964); // Roma
-        GeoPoint secondPoint = new GeoPoint(41.9028, 12.4963); // Roma
+        GeoPoint startPoint = new GeoPoint(lat, lon); // Roma
+        GeoPoint secondPoint = new GeoPoint(lat, lon-offset); // Roma
         mapView.getController().setZoom(20.0);
         mapView.getController().setCenter(startPoint);
 
@@ -58,9 +82,24 @@ public class DetailReportView extends Fragment {
         mapView.getOverlays().add(marker2);
         marker.showInfoWindow();
         marker2.showInfoWindow();
+        List<GeoPoint> punti = new ArrayList<>();
+        punti.add(new GeoPoint(lat + offset, lon - offset - 0.0001)); // Nord-Ovest
+        punti.add(new GeoPoint(lat + offset, lon + offset)); // Nord-Est
+        punti.add(new GeoPoint(lat - offset, lon + offset)); // Sud-Est
+        punti.add(new GeoPoint(lat - offset, lon - offset - 0.0001)); // Sud-Ovest
+        punti.add(new GeoPoint(lat + offset, lon - offset - 0.0001)); // chiusura
+
+        Polygon quadrato = new Polygon(mapView);
+        quadrato.setPoints(punti);
+        quadrato.setFillColor(0x12121212);  // colore interno semitrasparente
+        quadrato.setStrokeColor(Color.RED); // bordo rosso
+        quadrato.setStrokeWidth(5);
+
+        mapView.getOverlays().add(quadrato);
 
         return rootView;
     }
+
 
     @Override
     public void onResume() {

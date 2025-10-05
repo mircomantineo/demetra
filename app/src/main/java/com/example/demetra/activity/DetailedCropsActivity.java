@@ -84,7 +84,6 @@ public class DetailedCropsActivity extends AppCompatActivity {
 
     private void scattaFoto() {
         Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        if (takePictureIntent.resolveActivity(getPackageManager()) != null) {
             try {
                 currentPhotoFile = creaFileImmagine();
             } catch (IOException ex) {
@@ -97,7 +96,6 @@ public class DetailedCropsActivity extends AppCompatActivity {
                 takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);
                 startActivityForResult(takePictureIntent, REQUEST_IMAGE_CAPTURE);
             }
-        }
     }
 
     @Override
